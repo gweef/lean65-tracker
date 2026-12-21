@@ -2062,7 +2062,7 @@
       }
 
       const apiKey = getActiveGeminiKey();
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const parts = [];
       const promptText = `คุณคือนักโภชนาการผู้เชี่ยวชาญอาหารไทยและอาหารสากล วิเคราะห์มื้ออาหารนี้แล้วประเมินพลังงานและสารอาหารให้ใกล้เคียงความจริงที่สุด${desc ? `\nคำอธิบายจากผู้ใช้: "${desc}"` : ''}\nตอบกลับเป็น JSON เท่านั้น`;
