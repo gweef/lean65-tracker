@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Lean65 Tracker — โภชนาการ AI &amp; แผนฝึก 3 ระยะ</title>
+  <title>Lean65 Tracker — โภชนาการ AI &amp; แผนฝึก 3 ระยะ (Multi-User)</title>
 
   <!-- Google Fonts: Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,27 +70,26 @@
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-[100] flex flex-col gap-2 pointer-events-none max-w-md sm:w-full"></div>
 
   <!-- ========================================================= -->
-  <!-- WORKOUT PLANNER POP-UP MODAL (z-[60])                     -->
+  <!-- WORKOUT PLANNER POP-UP MODAL (z-50)                       -->
   <!-- ========================================================= -->
-  <div id="workout-planner-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="planner-modal-title">
-    <div id="workout-planner-dialog" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-modal">
-      <!-- Sticky Modal Header -->
+  <div id="workout-planner-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="planner-modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-modal">
+      <!-- Sticky Header -->
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 flex items-start justify-between gap-3 shrink-0">
         <div>
           <h3 id="planner-modal-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <span class="w-2 h-5 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-500"></span>
+            <span class="w-2 h-5 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-500 shrink-0"></span>
             <span>ออกแบบแผนฝึกตามอุปกรณ์ ข้อจำกัด และขั้นระยะ</span>
           </h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">เลือกอุปกรณ์ที่มีและอาการบาดเจ็บ ระบบจะคัดกรองท่าปลอดภัยและจัดตารางให้อัตโนมัติ</p>
         </div>
         <button id="btn-close-planner-modal" type="button" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-500 flex items-center justify-center shrink-0 transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Scrollable Modal Body -->
+      <!-- Scrollable Body -->
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5">
-        <!-- 1. Equipment -->
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">1. อุปกรณ์ที่มี (เลือกได้หลายข้อ)</label>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
@@ -108,7 +107,7 @@
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 hover:border-emerald-500/60 cursor-pointer text-xs transition">
               <input type="checkbox" name="planner_eq" value="band" checked class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
-              <span>ยางยืด (Band)</span>
+              <span>ยางยืด</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 hover:border-emerald-500/60 cursor-pointer text-xs transition">
               <input type="checkbox" name="planner_eq" value="gym" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
@@ -117,7 +116,6 @@
           </div>
         </div>
 
-        <!-- 2. Physical & Environmental Constraints -->
         <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">2. ข้อจำกัดทางร่างกาย / สภาพแวดล้อม</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -139,59 +137,52 @@
             </label>
             <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 hover:border-amber-500/50 cursor-pointer text-xs sm:col-span-2 transition">
               <input type="checkbox" name="planner_limit" value="pm25_indoor" checked class="w-4 h-4 rounded accent-amber-500 shrink-0" />
-              <span>ฝุ่น PM 2.5 / พื้นที่จำกัด (ฝึกในห้อง 100% งดกระโดด)</span>
+              <span>ฝุ่น PM 2.5 / ในห้อง 100% งดกระโดด</span>
             </label>
           </div>
         </div>
 
-        <!-- 3. Days & Target Stage -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="planner-days" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">3. จำนวนวันฝึกต่อสัปดาห์</label>
             <select id="planner-days" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
-              <option value="3">3 วัน/สัปดาห์ (Full Body กระชับเวลา)</option>
-              <option value="4" selected>4 วัน/สัปดาห์ (Push / Lower / Pull / Cardio)</option>
-              <option value="5">5 วัน/สัปดาห์ (แยกส่วนครบ + Active Recovery)</option>
+              <option value="3">3 วัน/สัปดาห์ (Full Body)</option>
+              <option value="4" selected>4 วัน/สัปดาห์ (Push/Lower/Pull/Cardio)</option>
+              <option value="5">5 วัน/สัปดาห์ (แยกส่วน + Active Recovery)</option>
             </select>
           </div>
           <div>
-            <label for="planner-target-stage" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">4. ขั้นระยะ (กรณีอัปเดตเฉพาะระยะเดียว)</label>
+            <label for="planner-target-stage" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">4. เลือกระยะ (กรณีอัปเดตเฉพาะระยะเดียว)</label>
             <select id="planner-target-stage" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
-              <option value="1">ระยะที่ 1: ปรับตัวและสร้างนิสัย (2 เซ็ต • พัก 90 วิ)</option>
-              <option value="2">ระยะที่ 2: สร้างกล้ามเนื้อและเพิ่มความทนทาน (3 เซ็ต • พัก 60 วิ)</option>
-              <option value="3">ระยะที่ 3: เข้มข้นและลีนกระชับ (4 เซ็ต • พัก 45 วิ)</option>
+              <option value="1">ระยะที่ 1: ปรับตัว (2 เซ็ต • พัก 90 วิ)</option>
+              <option value="2">ระยะที่ 2: สร้างกล้าม (3 เซ็ต • พัก 60 วิ)</option>
+              <option value="3">ระยะที่ 3: เข้มข้นลีน (4 เซ็ต • พัก 45 วิ)</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- Sticky Modal Footer -->
+      <!-- Sticky Footer -->
       <div class="px-5 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-900/95 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 shrink-0">
-        <button id="btn-cancel-planner-modal" type="button" class="order-3 sm:order-1 px-4 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold transition">
-          ยกเลิก
-        </button>
-        <button id="btn-generate-single-stage" type="button" class="order-2 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition">
-          อัปเดตเฉพาะระยะที่เลือก
-        </button>
-        <button id="btn-generate-all-stages" type="button" class="order-1 sm:order-3 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition">
-          สร้างแผนครบทั้ง 3 ระยะอัตโนมัติ
-        </button>
+        <button id="btn-cancel-planner-modal" type="button" class="order-3 sm:order-1 px-4 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold transition">ยกเลิก</button>
+        <button id="btn-generate-single-stage" type="button" class="order-2 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 font-bold text-xs transition">อัปเดตเฉพาะระยะที่เลือก</button>
+        <button id="btn-generate-all-stages" type="button" class="order-1 sm:order-3 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition">สร้างครบทั้ง 3 ระยะอัตโนมัติ</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- SETTINGS / FIREBASE / GEMINI / BACKUP MODAL (z-[90])      -->
+  <!-- SETTINGS / FIREBASE / GEMINI / BACKUP MODAL (z-50)        -->
   <!-- ========================================================= -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 shadow-2xl animate-modal">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">ตั้งค่าระบบ &amp; การเชื่อมต่อ</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Gemini API, Firebase Sync, สำรองข้อมูล และธีม</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Gemini API, Multi-User Firebase Sync และสำรองข้อมูล</p>
         </div>
         <button id="btn-close-settings" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-500 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -207,7 +198,7 @@
           <button id="btn-clear-gemini-key" type="button" class="px-2.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:text-rose-500 text-xs font-semibold shrink-0 transition">ล้าง</button>
         </div>
         <div class="space-y-1.5">
-          <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">โมเดล Google Gemini ที่ใช้งาน:</label>
+          <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">โมเดล Google Gemini:</label>
           <div class="flex flex-col sm:flex-row gap-2">
             <select id="gemini-model-select" class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-slate-100">
               <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (แนะนำ • ฟรี)</option>
@@ -218,28 +209,41 @@
           </div>
         </div>
         <div class="flex items-center justify-between text-[11px]">
-          <span class="text-slate-500 dark:text-slate-400">เก็บเฉพาะในเครื่องคุณ (localStorage)</span>
-          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">ขอรับ Gemini API Key ฟรี ↗</a>
+          <span class="text-slate-500 dark:text-slate-400">เก็บเฉพาะในเครื่องคุณ (ไม่ส่งขึ้น GitHub)</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">ขอรับ Gemini API Key ฟรี ↗</a>
         </div>
       </div>
 
-      <!-- 2. Firebase Config JSON & Rules -->
+      <!-- 2. Firebase Config & Multi-User Ownership -->
       <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-900 dark:text-white">2. Firebase Config ส่วนตัว (ซิงก์เรียลไทม์)</span>
+          <span class="text-xs font-bold text-slate-900 dark:text-white">2. Firebase Config &amp; ความเป็นเจ้าของ (Multi-User)</span>
           <span id="fb-config-status" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">ยังไม่ตั้งค่า</span>
         </div>
-        <textarea id="fb-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-[11px] font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500"></textarea>
+
+        <!-- Active Owner Info Card -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-1 text-[11px]">
+          <div class="flex justify-between gap-2"><span class="text-slate-500">เจ้าของข้อมูล:</span><span id="owner-name-val" class="font-bold truncate">-</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">อีเมล:</span><span id="owner-email-val" class="font-semibold truncate">-</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">UID:</span><span id="owner-uid-val" class="font-mono text-[10px] text-emerald-500 truncate">-</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-500">Firestore Path:</span><span id="owner-path-val" class="font-mono text-[10px] text-cyan-500 truncate">-</span></div>
+        </div>
+
+        <textarea id="fb-config-input" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 text-[11px] font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500"></textarea>
         <div class="flex flex-wrap gap-2">
           <button id="btn-save-fb-config" type="button" class="flex-1 py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">บันทึก Config &amp; รีโหลด</button>
           <button id="btn-clear-fb-config" type="button" class="py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:text-rose-500 text-xs font-semibold transition">ล้าง Config</button>
-          <button id="btn-copy-rules" type="button" class="py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 text-xs font-semibold transition">คัดลอก Firestore Rules</button>
         </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-copy-rules" type="button" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 text-xs font-semibold transition">คัดลอก Multi-User Rules</button>
+          <button id="btn-test-cloud" type="button" class="flex-1 py-2 px-3 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 hover:bg-violet-500/25 text-xs font-semibold transition">ทดสอบบันทึกและอ่านฐานข้อมูลคลาวด์</button>
+        </div>
+        <div id="cloud-test-result" class="hidden text-[11px] p-2.5 rounded-xl border"></div>
       </div>
 
-      <!-- 3. Backup JSON & Theme -->
+      <!-- 3. JSON Backup & Chrome Install Guide -->
       <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-3">
-        <div class="text-xs font-bold text-slate-900 dark:text-white">3. สำรอง / กู้คืนข้อมูล (JSON) &amp; ธีม</div>
+        <div class="text-xs font-bold text-slate-900 dark:text-white">3. สำรอง / กู้คืนข้อมูล (JSON) &amp; ติดตั้งแอป</div>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-export-json" type="button" class="py-2.5 px-3 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:border-emerald-500 border border-transparent text-xs font-semibold transition">ส่งออกไฟล์ JSON</button>
           <label class="py-2.5 px-3 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/25 text-xs font-semibold text-center cursor-pointer transition">
@@ -247,16 +251,11 @@
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
-        <button id="modal-theme-toggle" type="button" class="w-full py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:border-emerald-500 border border-transparent text-xs font-semibold transition">
-          สลับโหมดสว่าง / โหมดมืด
-        </button>
-      </div>
-
-      <!-- 4. Add to Home Screen Guide -->
-      <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
-        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">วิธีติดตั้งเป็นแอปแยกบนหน้าจอ (Chrome)</div>
-        <p>• <strong>Android (Chrome):</strong> กดจุด 3 จุดมุมขวาบน → เลือก <em>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</em></p>
-        <p>• <strong>คอมพิวเตอร์ (Chrome):</strong> กดจุด 3 จุดมุมขวาบน → <em>แคสต์ บันทึก และแชร์</em> → <em>ติดตั้งหน้าเป็นแอป...</em></p>
+        <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+          <div class="font-bold text-emerald-600 dark:text-emerald-400">วิธีติดตั้งเป็นแอปแยกบน Chrome</div>
+          <p>• <strong>Android:</strong> กดจุด 3 จุดมุมขวาบน → <em>เพิ่มลงในหน้าจอหลัก (Add to Home screen)</em></p>
+          <p>• <strong>Desktop:</strong> กดจุด 3 จุดมุมขวาบน → <em>แคสต์ บันทึก และแชร์</em> → <em>ติดตั้งหน้าเป็นแอป...</em></p>
+        </div>
       </div>
     </div>
   </div>
@@ -268,17 +267,12 @@
     <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fade">
       <div class="text-center space-y-3">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25">
-          <svg class="w-8 h-8 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <svg class="w-8 h-8 text-slate-950 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
         <div>
           <h1 class="text-2xl font-bold tracking-tight text-white">Lean65 <span class="text-emerald-400">Tracker</span></h1>
-          <p class="text-xs text-slate-400 mt-1">ผู้ช่วยลดไขมัน สร้างกล้ามเนื้อ คำนวณแคลอรีด้วย AI &amp; แผนฝึก 3 ระยะ</p>
+          <p class="text-xs text-slate-400 mt-1">ข้อมูลแยกตามบัญชีผู้ใช้ • ซิงก์เรียลไทม์ข้ามมือถือและคอม</p>
         </div>
-      </div>
-
-      <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 flex items-start gap-2.5">
-        <svg class="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span>ข้อมูลส่วนตัวทั้งหมด (น้ำหนัก เป้าหมาย อาหาร และแผนฝึก) ถูกซ่อนไว้อย่างปลอดภัยจนกว่าคุณจะเข้าสู่ระบบ</span>
       </div>
 
       <div class="space-y-3">
@@ -294,20 +288,33 @@
 
         <label class="flex items-center justify-between p-3 rounded-xl bg-slate-800/70 border border-slate-700/70 cursor-pointer">
           <div>
-            <div class="text-xs font-semibold text-slate-200">ใช้โหมด Redirect (แนะนำสำหรับ Chrome มือถือ)</div>
-            <div class="text-[10px] text-slate-400">เปิดหน้าล็อกอินเต็มจอแทนป๊อปอัปเพื่อป้องกันการบล็อก</div>
+            <div class="text-xs font-semibold text-slate-200">ใช้โหมด Redirect สำหรับมือถือ (ถ้า Popup ถูกบล็อก)</div>
+            <div class="text-[10px] text-slate-400">เปิดหน้าล็อกอินเต็มจอแทนป๊อปอัปบน Chrome มือถือ</div>
           </div>
           <input id="toggle-redirect-mode" type="checkbox" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
         </label>
 
+        <button id="btn-auth-settings" type="button" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>ตั้งค่า Firebase Config ส่วนตัว</span>
+        </button>
+
         <button id="btn-local-mode" type="button" class="w-full py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition">
           เข้าใช้งานโหมดออฟไลน์บนเครื่องนี้ (Local Mode)
         </button>
+      </div>
+    </div>
+  </div>
 
-        <button id="btn-auth-settings" type="button" class="w-full py-2.5 px-4 rounded-xl text-cyan-400 hover:bg-cyan-500/10 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span>ตั้งค่า Firebase Config / Gemini API Key</span>
-        </button>
+  <!-- ========================================================= -->
+  <!-- VIEW 1.5: CLOUD LOADING GATE (PREVENTS CACHE-CLEAR LOSS)  -->
+  <!-- ========================================================= -->
+  <div id="cloud-loading-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-950 text-slate-100">
+    <div class="text-center space-y-4 max-w-sm animate-fade">
+      <div class="w-10 h-10 mx-auto border-4 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin"></div>
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-white">กำลังดึงข้อมูลส่วนตัวและเป้าหมายจากคลาวด์...</h2>
+        <p id="cloud-loading-sub" class="text-xs text-slate-400">กำลังเชื่อมต่อฐานข้อมูลตามบัญชีของคุณเพื่อป้องกันข้อมูลทับซ้อน</p>
       </div>
     </div>
   </div>
@@ -322,27 +329,27 @@
       <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
-            <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <svg class="w-5 h-5 text-slate-950 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </div>
           <div class="min-w-0">
             <div class="text-sm sm:text-base font-bold leading-tight truncate">Lean65 <span class="text-emerald-500">Tracker</span></div>
-            <div id="header-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">กำลังโหลดข้อมูล...</div>
+            <div id="header-subtitle" class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">กำลังเตรียมข้อมูล...</div>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div id="user-sync-pill" class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-            <img id="user-avatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover" />
+            <img id="user-avatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover shrink-0" />
             <span id="user-name-label" class="font-semibold max-w-[100px] truncate">Local</span>
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="ซิงก์เรียลไทม์"></span>
           </div>
 
           <button id="btn-open-settings" type="button" title="ตั้งค่า" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-500 flex items-center justify-center transition">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </button>
 
           <button id="btn-theme-toggle" type="button" title="สลับธีม" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/15 hover:text-amber-500 flex items-center justify-center transition">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           </button>
 
           <button id="btn-sign-out" type="button" class="px-3 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-bold transition">
@@ -353,7 +360,7 @@
 
       <!-- Horizontal Scrollable Pill Strip (5 Unified Tabs) -->
       <div id="top-pill-nav-bar" class="hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-slate-900/80">
-        <nav class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-nowrap overflow-x-auto whitespace-nowrap no-scrollbar gap-2 md:justify-center">
+        <nav class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar md:justify-center">
           <button type="button" data-tab="home" class="pill-tab active shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700/80 transition">
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>หน้าหลัก</span>
@@ -378,8 +385,17 @@
       </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28">
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-28 md:pb-10 space-y-4">
+
+      <!-- Non-Blocking Cloud Write Error Alert Banner -->
+      <div id="cloud-error-banner" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/40 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-600 dark:text-rose-300 animate-fade">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 shrink-0 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span id="cloud-error-text">ไม่สามารถบันทึกข้อมูลลงคลาวด์ได้ (กรุณาตรวจสอบ Firestore Rules)</span>
+        </div>
+        <button id="btn-banner-open-rules" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs shrink-0 transition">เปิดดู Firestore Rules</button>
+      </div>
 
       <!-- ======================================================= -->
       <!-- ONBOARDING VIEW (FOR NEW USERS WITHOUT PROFILE)         -->
@@ -388,7 +404,7 @@
         <div class="text-center space-y-1">
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">เริ่มต้นตั้งค่าส่วนตัว</span>
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">กรอกข้อมูลพื้นฐานเพื่อสร้างแผนอัตโนมัติ</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">ระบบจะคำนวณแคลอรี โปรตีน และแผนที่ 4 ระยะที่เหมาะกับคุณให้ทันที</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ระบบจะคำนวณแคลอรี โปรตีน และแผนที่ 4 ระยะ พร้อมบันทึกลงบัญชีของคุณทันที</p>
         </div>
 
         <form id="onboarding-form" class="space-y-4">
@@ -412,7 +428,7 @@
 
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold mb-1">น้ำหนักเริ่ม (กก.)</label>
+              <label class="block text-xs font-semibold mb-1">น้ำหนักปัจจุบัน (กก.)</label>
               <input id="ob-start-w" type="number" step="0.1" value="80.0" required class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm" />
             </div>
             <div>
@@ -431,15 +447,16 @@
               <select id="ob-activity" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
                 <option value="1.2">นั่งทำงานเป็นหลัก (1.2)</option>
                 <option value="1.375" selected>ออกกำลังกาย 3–5 วัน (1.375)</option>
-                <option value="1.55">ออกกำลังกายหนัก (1.55)</option>
+                <option value="1.55">ออกกำลังกายปานกลาง-หนัก (1.55)</option>
+                <option value="1.725">ฝึกหนักเกือบทุกวัน (1.725)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">แนวทางเป้าหมาย</label>
+              <label class="block text-xs font-semibold mb-1">รูปแบบเป้าหมาย</label>
               <select id="ob-goal-mode" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
-                <option value="cut_std" selected>ลดไขมันมาตรฐาน (-500 kcal)</option>
-                <option value="cut_mild">ลดช้าๆ รักษากล้าม (-300 kcal)</option>
-                <option value="recomp">ลีนกระชับสร้างกล้าม (-200 kcal)</option>
+                <option value="cut_std" selected>ลดไขมันลีนกระชับ (-500 kcal)</option>
+                <option value="recomp">ลดไขมันพร้อมสร้างกล้าม (-250 kcal)</option>
+                <option value="maintain">รักษาน้ำหนัก (0 kcal)</option>
               </select>
             </div>
             <div>
@@ -452,7 +469,10 @@
             </div>
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
+          <!-- Live Preview Box -->
+          <div id="ob-preview-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1"></div>
+
+          <button id="btn-ob-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
             คำนวณแผนและเริ่มใช้งานทันที
           </button>
         </form>
@@ -467,7 +487,6 @@
         <!-- TAB 1: หน้าหลัก (HOME OVERVIEW)                       -->
         <!-- ===================================================== -->
         <div id="tab-home" class="tab-panel space-y-5 animate-fade">
-          <!-- KPI Strip -->
           <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4 text-center">
               <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800">
@@ -494,7 +513,7 @@
             </div>
           </section>
 
-          <!-- Horizon 1: รายวัน -->
+          <!-- รายวัน -->
           <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -506,67 +525,40 @@
                 <button data-jump="workout" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-xs font-semibold transition">เริ่มฝึก / จัดตาราง</button>
               </div>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2">
-                <div class="flex justify-between text-xs">
-                  <span class="font-semibold text-slate-600 dark:text-slate-300">แคลอรีวันนี้</span>
-                  <span id="home-cal-text" class="font-bold text-emerald-500">0 / 0 kcal</span>
-                </div>
-                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div id="home-cal-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
-                </div>
+                <div class="flex justify-between text-xs"><span class="font-semibold text-slate-600 dark:text-slate-300">แคลอรีวันนี้</span><span id="home-cal-text" class="font-bold text-emerald-500">0 / 0 kcal</span></div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="home-cal-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div></div>
                 <div id="home-meals-status" class="text-[11px] text-slate-500 dark:text-slate-400">บันทึกแล้ว 0 รายการ</div>
               </div>
-
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2">
-                <div class="flex justify-between text-xs">
-                  <span class="font-semibold text-slate-600 dark:text-slate-300">โปรตีนวันนี้</span>
-                  <span id="home-pro-text" class="font-bold text-cyan-500">0 / 0 ก.</span>
-                </div>
-                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div id="home-pro-bar" class="h-full bg-cyan-500 rounded-full transition-all" style="width:0%"></div>
-                </div>
+                <div class="flex justify-between text-xs"><span class="font-semibold text-slate-600 dark:text-slate-300">โปรตีนวันนี้</span><span id="home-pro-text" class="font-bold text-cyan-500">0 / 0 ก.</span></div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="home-pro-bar" class="h-full bg-cyan-500 rounded-full transition-all" style="width:0%"></div></div>
                 <div id="home-pro-tip" class="text-[11px] text-slate-500 dark:text-slate-400">เน้นโปรตีนให้ถึงเพื่อรักษากล้ามเนื้อ</div>
               </div>
-
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2">
-                <div class="flex justify-between text-xs">
-                  <span class="font-semibold text-slate-600 dark:text-slate-300">ภารกิจฝึกวันนี้</span>
-                  <span id="home-workout-pct" class="font-bold text-violet-500">0%</span>
-                </div>
-                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div id="home-workout-bar" class="h-full bg-violet-500 rounded-full transition-all" style="width:0%"></div>
-                </div>
+                <div class="flex justify-between text-xs"><span class="font-semibold text-slate-600 dark:text-slate-300">ภารกิจฝึกวันนี้</span><span id="home-workout-pct" class="font-bold text-violet-500">0%</span></div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="home-workout-bar" class="h-full bg-violet-500 rounded-full transition-all" style="width:0%"></div></div>
                 <div id="home-workout-title" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">ยังไม่ได้เริ่มฝึก</div>
               </div>
             </div>
           </section>
 
-          <!-- Horizon 2: รายสัปดาห์ -->
+          <!-- รายสัปดาห์ -->
           <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-6 rounded-full bg-cyan-500"></span>
               <h2 class="text-base sm:text-lg font-bold">ภาพรวมรายสัปดาห์</h2>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
-                <div class="flex justify-between text-xs">
-                  <span id="home-week-workout-label" class="font-semibold text-slate-600 dark:text-slate-300">วินัยการฝึกสัปดาห์นี้</span>
-                  <span id="home-week-workout-count" class="font-bold text-emerald-500">0/4 วัน</span>
-                </div>
+                <div class="flex justify-between text-xs"><span id="home-week-workout-label" class="font-semibold text-slate-600 dark:text-slate-300">วินัยการฝึกสัปดาห์นี้</span><span id="home-week-workout-count" class="font-bold text-emerald-500">0/4 วัน</span></div>
                 <div id="home-week-pills" class="flex flex-wrap gap-1.5"></div>
               </div>
-
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2">
-                <div class="flex justify-between items-center text-xs">
-                  <span class="font-semibold text-slate-600 dark:text-slate-300">โควตา Cheat Meal</span>
-                  <span id="home-cheat-badge" class="font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">0 / 2 มื้อ</span>
-                </div>
+                <div class="flex justify-between items-center text-xs"><span class="font-semibold text-slate-600 dark:text-slate-300">โควตา Cheat Meal</span><span id="home-cheat-badge" class="font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">0 / 2 มื้อ</span></div>
                 <div id="home-week-delta" class="text-xs text-slate-600 dark:text-slate-300 pt-1">ผลต่างสัปดาห์ล่าสุด: ยังไม่มีข้อมูลเปรียบเทียบ</div>
               </div>
-
               <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
                 <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">คำแนะนำจากโค้ช</div>
                 <p id="home-coach-tip" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">บันทึกน้ำหนักและรอบเอวทุกเช้าวันจันทร์ เพื่อให้ระบบวิเคราะห์แนวโน้มได้แม่นยำครับ</p>
@@ -574,7 +566,7 @@
             </div>
           </section>
 
-          <!-- Horizon 3: รายระยะ -->
+          <!-- รายระยะ -->
           <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -598,7 +590,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                  <svg class="w-5 h-5 text-slate-950 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                 </div>
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
@@ -616,13 +608,11 @@
                 <textarea id="ai-food-prompt" rows="3" placeholder="เช่น ก๋วยเตี๋ยวเส้นหมี่หมูชิ้นไม่กระเทียมเจียว + ไข่ต้ม 2 ฟอง หรือ ข้าวมันไก่ไม่หนัง 1 จาน" class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 p-3 text-xs sm:text-sm focus:outline-none focus:border-emerald-500"></textarea>
                 <div class="flex flex-wrap gap-2">
                   <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span>ถ่ายรูป / เลือกรูป</span>
                     <input id="ai-food-photo" type="file" accept="image/*" class="hidden" />
                   </label>
-                  <button id="btn-analyze-ai" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm transition">
-                    วิเคราะห์ด้วย AI
-                  </button>
+                  <button id="btn-analyze-ai" type="button" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm transition">วิเคราะห์ด้วย AI</button>
                 </div>
               </div>
 
@@ -689,9 +679,9 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm font-bold">ปุ่มลัดเมนูงบประหยัด (แตะเพิ่มทันที)</h3>
-                <select id="quick-meal-select" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-2.5 py-1 text-xs font-semibold"></select>
+                <div id="quick-meal-pills" class="flex gap-1"></div>
               </div>
               <div id="quick-food-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </section>
@@ -719,10 +709,11 @@
                   <div class="text-xs font-bold">โควตา Cheat Meal สัปดาห์นี้</div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400">แนะนำไม่เกิน 1–2 มื้อ/สัปดาห์</div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
                   <button id="btn-cheat-minus" type="button" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">-</button>
                   <span id="cheat-count-text" class="text-sm font-bold w-10 text-center">0/2</span>
                   <button id="btn-cheat-plus" type="button" class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold">+</button>
+                  <button id="btn-cheat-reset" type="button" class="px-2.5 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:text-rose-500 text-[11px] font-semibold">รีเซ็ต</button>
                 </div>
               </div>
             </section>
@@ -730,7 +721,7 @@
         </div>
 
         <!-- ===================================================== -->
-        <!-- TAB 3: แผนฝึก & จัดตาราง (CLEAN VIEW + POP-UP MODAL)  -->
+        <!-- TAB 3: แผนฝึก & จัดตาราง (MERGED + POP-UP MODAL)      -->
         <!-- ===================================================== -->
         <div id="tab-workout" class="tab-panel hidden space-y-5 animate-fade">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -770,12 +761,11 @@
             </section>
           </div>
 
-          <!-- Active Stage Workout View -->
           <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 id="w-stage-title" class="text-base sm:text-lg font-bold">ระยะที่ 1: ปรับตัวและสร้างนิสัย</h3>
+                  <h3 id="w-stage-title" class="text-base sm:text-lg font-bold">ระยะที่ 1: ปรับตัว</h3>
                   <span id="w-stage-active-pill" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950">กำลังฝึกอยู่</span>
                 </div>
                 <div id="w-stage-meta" class="text-xs text-slate-500 dark:text-slate-400"></div>
@@ -881,7 +871,7 @@
                 <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-500"></span>
                 <span>Smart Auto-Planner — ปรับเป้าหมายและคำนวณแผนอัตโนมัติ</span>
               </h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">แก้เฉพาะค่าพื้นฐาน ระบบจะคำนวณ BMR, TDEE, สารอาหาร และ Roadmap 4 ระยะให้อัตโนมัติ</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">แก้เฉพาะค่าพื้นฐาน ระบบจะคำนวณ BMR, TDEE, สารอาหาร และ Roadmap 4 ระยะพร้อมบันทึกลงคลาวด์ทันที</p>
             </div>
 
             <form id="calc-form" class="space-y-4">
@@ -924,15 +914,16 @@
                   <select id="c-activity" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
                     <option value="1.2">นั่งทำงานเป็นหลัก (1.2)</option>
                     <option value="1.375">ออกกำลังกาย 3–5 วัน (1.375)</option>
-                    <option value="1.55">ออกกำลังกายหนัก (1.55)</option>
+                    <option value="1.55">ออกกำลังกายปานกลาง-หนัก (1.55)</option>
+                    <option value="1.725">ฝึกหนักเกือบทุกวัน (1.725)</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold mb-1">แนวทางเป้าหมาย</label>
+                  <label class="block text-xs font-semibold mb-1">รูปแบบเป้าหมาย</label>
                   <select id="c-goal-mode" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-3 py-2.5 text-sm">
-                    <option value="cut_std">ลดไขมันมาตรฐาน (-500 kcal)</option>
-                    <option value="cut_mild">ลดช้าๆ รักษากล้าม (-300 kcal)</option>
-                    <option value="recomp">ลีนกระชับสร้างกล้าม (-200 kcal)</option>
+                    <option value="cut_std">ลดไขมันลีนกระชับ (-500 kcal)</option>
+                    <option value="recomp">ลดไขมันพร้อมสร้างกล้าม (-250 kcal)</option>
+                    <option value="maintain">รักษาน้ำหนัก (0 kcal)</option>
                   </select>
                 </div>
                 <div>
@@ -947,7 +938,7 @@
 
               <div id="calc-preview-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
 
-              <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
+              <button id="btn-calc-submit" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition">
                 บันทึกเป้าหมายและอัปเดตทั้งแอปทันที
               </button>
             </form>
@@ -958,7 +949,7 @@
     </main>
 
     <!-- ========================================================= -->
-    <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (z-40 < Modal z-[60])  -->
+    <!-- MOBILE FIXED BOTTOM NAVIGATION BAR (z-40)                 -->
     <!-- ========================================================= -->
     <nav id="mobile-nav-bar" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]">
       <div class="grid grid-cols-5 min-h-[64px] pt-2 pb-[max(10px,env(safe-area-inset-bottom))]">
@@ -992,7 +983,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC (ALL JAVASCRIPT INSIDE MODULE SCRIPT)   -->
+  <!-- COMPLETE APPLICATION LOGIC                                -->
   <!-- ========================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1001,7 +992,7 @@
       getRedirectResult, onAuthStateChanged, signOut
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, onSnapshot
+      getFirestore, doc, getDoc, setDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
@@ -1031,7 +1022,7 @@
     const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
     // ---------- LocalStorage Keys ----------
-    const LS_LOCAL_DATA_KEY = 'lean65_local_user_data_v6';
+    const LS_LOCAL_GUEST_KEY = 'lean65_local_guest_data_v6';
     const LS_FB_CONFIG_KEY = 'lean65_custom_fb_config';
     const LS_GEMINI_KEY = 'lean65_custom_gemini_key';
     const LS_GEMINI_MODEL_KEY = 'lean65_custom_gemini_model';
@@ -1041,6 +1032,7 @@
     function safeSetLS(k, v) { try { localStorage.setItem(k, v); } catch {} }
     function safeRemoveLS(k) { try { localStorage.removeItem(k); } catch {} }
     function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function getUidCacheKey(uid) { return `lean65_user_cache_${uid}`; }
 
     // ---------- Toast Notification ----------
     function showToast(msg, type = 'success') {
@@ -1053,26 +1045,26 @@
       };
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-2 animate-fade ${colors[type] || colors.success}`;
-      el.innerHTML = `<span>${msg}</span>`;
+      el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3400);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3600);
     }
 
-    // ---------- Static Data: Budget Meals ----------
+    // ---------- Static Data: Budget Thai Meals ----------
     const BUDGET_FOODS = [
       { name: 'ก๋วยเตี๋ยวเส้นหมี่/วุ้นเส้นไม่กระเทียมเจียว', kcal: 340, pro: 28, carb: 46, fat: 5 },
       { name: 'อกไก่ต้ม 200g + ข้าวสวย 1.5 ทัพพี', kcal: 520, pro: 62, carb: 58, fat: 4 },
-      { name: 'ไข่ตุ๋นไมโครเวฟ 3 ฟอง', kcal: 220, pro: 19, carb: 2, fat: 15 },
-      { name: 'เกาเหลาหมูชิ้น + ข้าวสวย 1.5 ทัพพี', kcal: 430, pro: 32, carb: 56, fat: 8 },
-      { name: 'สุกี้น้ำไก่ (วุ้นเส้นน้อย + ไข่)', kcal: 360, pro: 34, carb: 38, fat: 7 },
-      { name: 'ปลากระป๋อง (เทซอสครึ่ง) + ผักสด', kcal: 210, pro: 24, carb: 8, fat: 9 }
+      { name: 'ไข่ตุ๋นไมโครเวฟ 3 ฟอง + ข้าวสวย', kcal: 420, pro: 23, carb: 46, fat: 15 },
+      { name: 'สุกี้น้ำไก่/หมู วุ้นเส้นน้อย', kcal: 360, pro: 34, carb: 38, fat: 7 },
+      { name: 'ปลากระป๋อง + ไข่ต้ม 2 ฟอง + ผักสด', kcal: 350, pro: 36, carb: 10, fat: 19 },
+      { name: 'ไข่ต้ม 2 ฟองเสริมโปรตีน', kcal: 140, pro: 12, carb: 1, fat: 10 }
     ];
 
     // ---------- Static Data: 3-Stage Metadata & 16-Exercise Library ----------
     const STAGE_META = {
-      1: { num: 1, short: 'ระยะที่ 1', title: 'ระยะที่ 1: ปรับตัวและสร้างนิสัย', weeks: 'สัปดาห์ที่ 1–2 • แรงต้านต่ำ', sets: 2, restSec: 90, rir: 'RIR 2–3', duration: '25–30 นาที' },
-      2: { num: 2, short: 'ระยะที่ 2', title: 'ระยะที่ 2: สร้างกล้ามเนื้อและเพิ่มความทนทาน', weeks: 'สัปดาห์ที่ 3–6 • ปานกลาง', sets: 3, restSec: 60, rir: 'RIR 1–2', duration: '35–45 นาที' },
-      3: { num: 3, short: 'ระยะที่ 3', title: 'ระยะที่ 3: เข้มข้นและลีนกระชับ', weeks: 'สัปดาห์ที่ 7+ • เข้มข้นสูง', sets: 4, restSec: 45, rir: 'RIR 0–1', duration: '45–60 นาที' }
+      1: { num: 1, short: 'ระยะที่ 1: ปรับตัว', title: 'ระยะที่ 1: ปรับตัวและสร้างนิสัย', weeks: 'สัปดาห์ที่ 1–2 • แรงต้านต่ำ', sets: 2, restSec: 90, rir: 'RIR 2–3', duration: '25–30 นาที' },
+      2: { num: 2, short: 'ระยะที่ 2: สร้างกล้าม', title: 'ระยะที่ 2: สร้างกล้ามเนื้อและเพิ่มความทนทาน', weeks: 'สัปดาห์ที่ 3–6 • ปานกลาง', sets: 3, restSec: 60, rir: 'RIR 1–2', duration: '35–45 นาที' },
+      3: { num: 3, short: 'ระยะที่ 3: เข้มข้นลีน', title: 'ระยะที่ 3: เข้มข้นและลีนกระชับ', weeks: 'สัปดาห์ที่ 7+ • เข้มข้นสูง', sets: 4, restSec: 45, rir: 'RIR 0–1', duration: '45–60 นาที' }
     };
 
     const EQ_LABELS = { bodyweight: 'ตัวเปล่า', dumbbell: 'ดัมเบล', kettlebell: 'เคตเทิลเบล', band: 'ยางยืด', gym: 'เครื่องยิม' };
@@ -1102,18 +1094,21 @@
       { id: 'incline_treadmill', name: 'เดินชันลู่วิ่งในห้องแอร์ (Incline Walk)', category: 'cardio', equipment: ['gym'], avoidIf: ['pm25_indoor'], stage1: '15–20 นาที (ชัน 5%)', stage2: '20–25 นาที (ชัน 8%)', stage3: '25–30 นาที (ชัน 10%)', cue: 'เดินเร็ว 4–5 กม./ชม. ไม่จับราวแน่นเกินไป เผาผลาญไขมันสูงและถนอมเข่า' }
     ];
 
-    // ---------- Application State ----------
+    // ---------- Application Runtime Variables ----------
     let fbApp = null, fbAuth = null, fbDb = null;
     let currentUser = null;
     let isLocalMode = false;
+    let isCloudHydrated = false;
     let unsubFirestore = null;
     let progressChartInstance = null;
     let aiPhotoBase64 = null;
     let aiPhotoMime = 'image/jpeg';
+    let quickSelectedMeal = 1;
     let state = null;
 
     function createEmptyState() {
       return {
+        schemaVersion: 6,
         onboarded: false,
         theme: 'dark',
         profile: null,
@@ -1128,13 +1123,76 @@
       };
     }
 
+    // ---------- Firestore Sanitizer (Removes undefined, NaN, functions) ----------
+    function sanitizeForFirestore(val) {
+      if (val === undefined || typeof val === 'function') return null;
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      if (val === null || typeof val !== 'object') return val;
+      if (Array.isArray(val)) return val.map(sanitizeForFirestore).filter(x => x !== undefined);
+      const out = {};
+      for (const [k, v] of Object.entries(val)) {
+        if (v === undefined || typeof v === 'function') continue;
+        out[k] = sanitizeForFirestore(v);
+      }
+      return out;
+    }
+
+    // ---------- Multi-User Firestore Path Resolver ----------
+    function getUserDocPathParts(uid) {
+      const hasEnvAppId = typeof __app_id !== 'undefined' && __app_id && String(__app_id).trim();
+      if (hasEnvAppId) {
+        return ['artifacts', String(__app_id).trim(), 'users', uid, 'lean65', 'state'];
+      }
+      return ['users', uid, 'lean65', 'state'];
+    }
+
+    function getUserDocRef(uid) {
+      if (!fbDb || !uid) return null;
+      return doc(fbDb, ...getUserDocPathParts(uid));
+    }
+
+    function updateOwnerInfoUI() {
+      const nameEl = document.getElementById('owner-name-val');
+      const emailEl = document.getElementById('owner-email-val');
+      const uidEl = document.getElementById('owner-uid-val');
+      const pathEl = document.getElementById('owner-path-val');
+      if (!nameEl) return;
+
+      if (currentUser && !isLocalMode) {
+        nameEl.textContent = currentUser.displayName || 'Google User';
+        emailEl.textContent = currentUser.email || '-';
+        uidEl.textContent = currentUser.uid;
+        pathEl.textContent = getUserDocPathParts(currentUser.uid).join('/');
+      } else if (isLocalMode) {
+        nameEl.textContent = 'Local Mode (เฉพาะเครื่องนี้)';
+        emailEl.textContent = '-';
+        uidEl.textContent = 'local-device';
+        pathEl.textContent = LS_LOCAL_GUEST_KEY;
+      } else {
+        nameEl.textContent = '-';
+        emailEl.textContent = '-';
+        uidEl.textContent = '-';
+        pathEl.textContent = '-';
+      }
+    }
+
+    function setCloudErrorBanner(show, detailMsg = '') {
+      const banner = document.getElementById('cloud-error-banner');
+      const text = document.getElementById('cloud-error-text');
+      if (!banner) return;
+      banner.classList.toggle('hidden', !show);
+      if (show && detailMsg && text) {
+        text.textContent = `ไม่สามารถบันทึกข้อมูลลงคลาวด์ได้ (${detailMsg}) — กรุณาตรวจสอบ Firestore Security Rules`;
+      }
+    }
+
     // ---------- Smart Nutrition Calculator ----------
     function computeNutritionPlan(p) {
       const bmr = p.gender === 'male'
         ? Math.round(10 * p.startWeight + 6.25 * p.height - 5 * p.age + 5)
         : Math.round(10 * p.startWeight + 6.25 * p.height - 5 * p.age - 161);
       const tdee = Math.round(bmr * p.activity);
-      const deficit = p.goalMode === 'cut_std' ? 500 : p.goalMode === 'cut_mild' ? 300 : 200;
+      const deficit = p.goalMode === 'cut_std' ? 500 : p.goalMode === 'recomp' ? 250 : 0;
       const minFloor = p.gender === 'male' ? 1450 : 1200;
       const kcal = Math.max(minFloor, tdee - deficit);
       const pro = Math.round(p.targetWeight * 2.0);
@@ -1142,9 +1200,11 @@
       const carb = Math.max(80, Math.round((kcal - pro * 4 - fat * 9) / 4));
       const bmi = +(p.startWeight / ((p.height / 100) ** 2)).toFixed(1);
       const diffW = Math.max(0, p.startWeight - p.targetWeight);
-      const weeklyLoss = (deficit * 7) / 7700;
+      const weeklyLoss = deficit > 0 ? (deficit * 7) / 7700 : 0;
       const weeks = weeklyLoss > 0 ? Math.ceil(diffW / weeklyLoss) : 0;
-      const etaDate = new Date(Date.now() + weeks * 7 * 86400000).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+      const etaDate = weeks > 0
+        ? new Date(Date.now() + weeks * 7 * 86400000).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })
+        : 'รักษาน้ำหนัก';
       return { bmr, tdee, kcal, pro, carb, fat, bmi, weeks, etaDate, meals: p.meals };
     }
 
@@ -1170,24 +1230,24 @@
       let schedule = [];
       if (safeDays === 3) {
         schedule = [
-          { short: 'D1', title: 'Full Body A (ดัน + ขา + แกนกลาง)', exercises: [...pick(['push'], 2), ...pick(['legs'], 2), ...pick(['core'], 1)] },
-          { short: 'D2', title: 'Full Body B (ดึง + ก้น + คาร์ดิโอ)', exercises: [...pick(['pull'], 2), ...pick(['legs'], 1), ...pick(['cardio'], 2)] },
-          { short: 'D3', title: 'Full Body C (รวมส่วน + เผาผลาญ)', exercises: [...pick(['push'], 1), ...pick(['pull'], 1), ...pick(['legs'], 1), ...pick(['core', 'cardio'], 2)] }
+          { short: 'วันที่ 1', title: 'Full Body A (ดัน + ขา + แกนกลาง)', exercises: [...pick(['push'], 2), ...pick(['legs'], 2), ...pick(['core'], 1)] },
+          { short: 'วันที่ 2', title: 'Full Body B (ดึง + ก้น + คาร์ดิโอ)', exercises: [...pick(['pull'], 2), ...pick(['legs'], 1), ...pick(['cardio'], 2)] },
+          { short: 'วันที่ 3', title: 'Full Body C (รวมส่วน + เผาผลาญ)', exercises: [...pick(['push'], 1), ...pick(['pull'], 1), ...pick(['legs'], 1), ...pick(['core', 'cardio'], 2)] }
         ];
       } else if (safeDays === 4) {
         schedule = [
-          { short: 'D1', title: 'Push (อก • ไหล่ • หลังแขน)', exercises: [...pick(['push'], 4), ...pick(['core'], 1)] },
-          { short: 'D2', title: 'Lower & Core (ขา • ก้น • หน้าท้อง)', exercises: [...pick(['legs'], 3), ...pick(['core'], 2)] },
-          { short: 'D3', title: 'Pull & Posture (หลัง • แก้ไหล่ห่อ)', exercises: [...pick(['pull'], 4), ...pick(['core'], 1)] },
-          { short: 'D4', title: `Conditioning (${indoorNote})`, exercises: [...pick(['cardio'], 2), ...pick(['core'], 2), ...pick(['legs'], 1)] }
+          { short: 'วันที่ 1', title: 'Push (อก • ไหล่ • หลังแขน)', exercises: [...pick(['push'], 4), ...pick(['core'], 1)] },
+          { short: 'วันที่ 2', title: 'Lower & Core (ขา • ก้น • หน้าท้อง)', exercises: [...pick(['legs'], 3), ...pick(['core'], 2)] },
+          { short: 'วันที่ 3', title: 'Pull & Posture (หลัง • แก้ไหล่ห่อ)', exercises: [...pick(['pull'], 4), ...pick(['core'], 1)] },
+          { short: 'วันที่ 4', title: `Conditioning (${indoorNote})`, exercises: [...pick(['cardio'], 2), ...pick(['core'], 2), ...pick(['legs'], 1)] }
         ];
       } else {
         schedule = [
-          { short: 'D1', title: 'Push (อก • ไหล่ • หลังแขน)', exercises: [...pick(['push'], 4)] },
-          { short: 'D2', title: 'Lower & Core (ขา • ก้น • หน้าท้อง)', exercises: [...pick(['legs'], 3), ...pick(['core'], 2)] },
-          { short: 'D3', title: 'Active Recovery (ฟื้นฟู + แกนกลาง)', exercises: [...pick(['core'], 2), ...pick(['cardio'], 1)] },
-          { short: 'D4', title: 'Pull & Posture (หลัง • แก้ไหล่ห่อ)', exercises: [...pick(['pull'], 4)] },
-          { short: 'D5', title: `Indoor Cardio (${indoorNote})`, exercises: [...pick(['cardio'], 2), ...pick(['core'], 1), ...pick(['legs'], 1)] }
+          { short: 'วันที่ 1', title: 'Push (อก • ไหล่ • หลังแขน)', exercises: [...pick(['push'], 4)] },
+          { short: 'วันที่ 2', title: 'Lower & Core (ขา • ก้น • หน้าท้อง)', exercises: [...pick(['legs'], 3), ...pick(['core'], 2)] },
+          { short: 'วันที่ 3', title: 'Active Recovery (ฟื้นฟู + แกนกลาง)', exercises: [...pick(['core'], 2), ...pick(['cardio'], 1)] },
+          { short: 'วันที่ 4', title: 'Pull & Posture (หลัง • แก้ไหล่ห่อ)', exercises: [...pick(['pull'], 4)] },
+          { short: 'วันที่ 5', title: `Indoor Cardio (${indoorNote})`, exercises: [...pick(['cardio'], 2), ...pick(['core'], 1), ...pick(['legs'], 1)] }
         ];
       }
 
@@ -1222,24 +1282,51 @@
       }
     }
 
-    // ---------- Modal Open/Close Helpers ----------
-    function openPlannerModal() {
-      syncDesignerInputsFromStage(state?.viewingWorkoutStage || 1);
-      document.getElementById('workout-planner-modal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
+    // ---------- Cloud Persistence (Cache-Safe + Ownership Metadata) ----------
+    async function persistStateToCloud({ forceImmediate = false } = {}) {
+      if (!state) return false;
+
+      if (isLocalMode || !currentUser || !fbDb) {
+        safeSetLS(LS_LOCAL_GUEST_KEY, JSON.stringify(state));
+        return true;
+      }
+
+      // Guard: Never overwrite Firestore before initial cloud hydration completes
+      if (!isCloudHydrated && !forceImmediate) {
+        return false;
+      }
+
+      const payload = sanitizeForFirestore({
+        ...state,
+        ownerUid: currentUser.uid,
+        ownerEmail: currentUser.email || '',
+        ownerName: currentUser.displayName || '',
+        updatedAt: new Date().toISOString(),
+        schemaVersion: 6
+      });
+
+      safeSetLS(getUidCacheKey(currentUser.uid), JSON.stringify(payload));
+
+      try {
+        const ref = getUserDocRef(currentUser.uid);
+        await setDoc(ref, payload, { merge: true });
+        setCloudErrorBanner(false);
+        const dot = document.getElementById('sync-dot');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        return true;
+      } catch (err) {
+        console.warn('Firestore write error:', err);
+        setCloudErrorBanner(true, err.code || err.message);
+        const dot = document.getElementById('sync-dot');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+        return false;
+      }
     }
 
-    function closePlannerModal() {
-      document.getElementById('workout-planner-modal').classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    // ---------- Firebase Setup & Auth ----------
+    // ---------- Firebase Setup & Hydrate-First Auth Flow ----------
     function getEffectiveFirebaseConfig() {
       const saved = safeGetLS(LS_FB_CONFIG_KEY);
-      if (saved) {
-        try { return JSON.parse(saved); } catch {}
-      }
+      if (saved) { try { return JSON.parse(saved); } catch {} }
       if (MY_FIREBASE_CONFIG && MY_FIREBASE_CONFIG.apiKey) return MY_FIREBASE_CONFIG;
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
         try { return JSON.parse(__firebase_config); } catch {}
@@ -1257,6 +1344,7 @@
         if (statusEl) statusEl.textContent = 'โหมดออฟไลน์ (ยังไม่ใส่ Config)';
         return;
       }
+
       try {
         fbApp = initializeApp(cfg);
         fbAuth = getAuth(fbApp);
@@ -1266,11 +1354,11 @@
           statusEl.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
         }
         getRedirectResult(fbAuth).catch(() => {});
-        onAuthStateChanged(fbAuth, (user) => {
+        onAuthStateChanged(fbAuth, async (user) => {
           if (user) {
             currentUser = user;
             isLocalMode = false;
-            enterAuthenticatedApp(user);
+            await hydrateCloudUserAndEnter(user);
           }
         });
       } catch (err) {
@@ -1279,8 +1367,77 @@
       }
     }
 
-    function enterAuthenticatedApp(user) {
+    async function hydrateCloudUserAndEnter(user) {
+      isCloudHydrated = false;
       document.getElementById('auth-gate-view').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('cloud-loading-view').classList.remove('hidden');
+
+      const userRef = getUserDocRef(user.uid);
+      let loadedData = null;
+
+      try {
+        // 1. Single Source of Truth: Primary UID Path
+        const snap = await getDoc(userRef);
+        if (snap.exists()) {
+          loadedData = snap.data();
+        } else {
+          // 2. Auto-migrate from legacy path if present
+          try {
+            const legacyRef = doc(fbDb, 'users', user.uid, 'appData', 'lean65');
+            const legacySnap = await getDoc(legacyRef);
+            if (legacySnap.exists()) {
+              loadedData = legacySnap.data();
+              await setDoc(userRef, sanitizeForFirestore({
+                ...loadedData,
+                ownerUid: user.uid,
+                ownerEmail: user.email || '',
+                ownerName: user.displayName || '',
+                updatedAt: new Date().toISOString(),
+                schemaVersion: 6
+              }), { merge: true });
+            }
+          } catch {}
+        }
+        setCloudErrorBanner(false);
+      } catch (err) {
+        console.warn('Initial getDoc error:', err);
+        setCloudErrorBanner(true, err.code || err.message);
+        const cached = safeGetLS(getUidCacheKey(user.uid));
+        if (cached) { try { loadedData = JSON.parse(cached); } catch {} }
+      }
+
+      if (loadedData && (loadedData.onboarded === true || (loadedData.profile && loadedData.targets))) {
+        state = { ...createEmptyState(), ...loadedData, onboarded: true };
+        safeSetLS(getUidCacheKey(user.uid), JSON.stringify(state));
+      } else {
+        state = createEmptyState();
+      }
+
+      // Unlock cloud writes only AFTER initial read completes
+      isCloudHydrated = true;
+
+      document.getElementById('cloud-loading-view').classList.add('hidden');
+      enterAppShellUI(user);
+
+      // 3. Subscribe to real-time updates across devices
+      if (unsubFirestore) unsubFirestore();
+      unsubFirestore = onSnapshot(userRef, (snap) => {
+        if (!snap.exists()) return;
+        const incoming = snap.data();
+        if (incoming && (incoming.onboarded === true || (incoming.profile && incoming.targets))) {
+          state = { ...createEmptyState(), ...incoming, onboarded: true };
+          safeSetLS(getUidCacheKey(user.uid), JSON.stringify(state));
+          refreshAuthenticatedView();
+        }
+      }, (err) => {
+        console.warn('Firestore onSnapshot error:', err);
+      });
+    }
+
+    function enterAppShellUI(user) {
+      document.getElementById('auth-gate-view').classList.add('hidden');
+      document.getElementById('cloud-loading-view').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
       const pill = document.getElementById('user-sync-pill');
@@ -1289,60 +1446,37 @@
       pill.classList.remove('hidden');
       pill.classList.add('flex');
 
-      if (isLocalMode || !user || !fbDb) {
+      if (isLocalMode || !user) {
         nameLbl.textContent = 'Local Mode';
         avatar.classList.add('hidden');
-        const raw = safeGetLS(LS_LOCAL_DATA_KEY);
-        state = raw ? { ...createEmptyState(), ...JSON.parse(raw) } : createEmptyState();
-        refreshAuthenticatedView();
-        return;
-      }
-
-      nameLbl.textContent = user.displayName || user.email || 'Google User';
-      if (user.photoURL) {
-        avatar.src = user.photoURL;
-        avatar.classList.remove('hidden');
-      }
-      if (unsubFirestore) unsubFirestore();
-      const ref = doc(fbDb, 'users', user.uid, 'appData', 'lean65');
-      unsubFirestore = onSnapshot(ref, (snap) => {
-        if (snap.exists()) {
-          state = { ...createEmptyState(), ...snap.data() };
+      } else {
+        nameLbl.textContent = user.displayName || user.email || 'Google User';
+        if (user.photoURL) {
+          avatar.src = user.photoURL;
+          avatar.classList.remove('hidden');
         } else {
-          state = createEmptyState();
-        }
-        refreshAuthenticatedView();
-      }, (err) => {
-        console.warn('Firestore snapshot error:', err);
-        showToast('ซิงก์คลาวด์ไม่สำเร็จ ใช้ข้อมูลในเครื่องชั่วคราว', 'warning');
-        const raw = safeGetLS(LS_LOCAL_DATA_KEY);
-        state = raw ? { ...createEmptyState(), ...JSON.parse(raw) } : createEmptyState();
-        refreshAuthenticatedView();
-      });
-    }
-
-    async function saveState() {
-      if (!state) return;
-      safeSetLS(LS_LOCAL_DATA_KEY, JSON.stringify(state));
-      if (!isLocalMode && currentUser && fbDb) {
-        try {
-          const ref = doc(fbDb, 'users', currentUser.uid, 'appData', 'lean65');
-          await setDoc(ref, { ...state, updatedAt: Date.now() }, { merge: true });
-        } catch (err) {
-          console.warn('Firestore save error:', err);
+          avatar.classList.add('hidden');
         }
       }
+
+      updateOwnerInfoUI();
+      refreshAuthenticatedView();
     }
 
     async function handleSignOut() {
       closePlannerModal();
+      closeSettings();
       if (unsubFirestore) { unsubFirestore(); unsubFirestore = null; }
       if (progressChartInstance) { progressChartInstance.destroy(); progressChartInstance = null; }
       try { if (fbAuth && currentUser) await signOut(fbAuth); } catch {}
       currentUser = null;
       isLocalMode = false;
+      isCloudHydrated = false;
       state = null;
+      setCloudErrorBanner(false);
+      updateOwnerInfoUI();
       document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('cloud-loading-view').classList.add('hidden');
       document.getElementById('onboarding-view').classList.add('hidden');
       document.getElementById('main-dashboard').classList.add('hidden');
       document.getElementById('top-pill-nav-bar').classList.add('hidden');
@@ -1351,12 +1485,31 @@
       showToast('ออกจากระบบและล้างข้อมูลหน้าจอเรียบร้อยแล้ว');
     }
 
+    // ---------- Modals ----------
+    function openPlannerModal() {
+      syncDesignerInputsFromStage(state?.viewingWorkoutStage || 1);
+      document.getElementById('workout-planner-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closePlannerModal() {
+      document.getElementById('workout-planner-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+    function openSettings() {
+      updateGeminiKeyStatusUI();
+      updateOwnerInfoUI();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+    function closeSettings() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
     // ---------- Theme ----------
     function applyTheme(theme, persist = true) {
       document.documentElement.classList.toggle('dark', theme !== 'light');
       if (persist && state) {
         state.theme = theme;
-        saveState();
+        persistStateToCloud();
       }
       if (progressChartInstance) renderProgressChart();
     }
@@ -1394,7 +1547,7 @@
       }
     }
 
-    // ---------- Refresh View After Auth ----------
+    // ---------- Refresh Authenticated View ----------
     function refreshAuthenticatedView() {
       if (!state) return;
       const hasProfile = Boolean(state.onboarded && state.profile && state.targets);
@@ -1416,6 +1569,7 @@
         renderAll();
       } else {
         document.getElementById('header-subtitle').textContent = 'เริ่มต้นตั้งค่าข้อมูลส่วนตัวของคุณ';
+        renderOnboardingPreview();
       }
     }
 
@@ -1436,7 +1590,6 @@
       if (tabId === 'home') renderHome();
     }
 
-    // ---------- Render All ----------
     function renderAll() {
       if (!state || !state.profile || !state.targets) return;
       document.getElementById('header-subtitle').textContent = `${state.profile.startWeight.toFixed(1)} → ${state.profile.targetWeight.toFixed(1)} กก. • ${state.targets.kcal} kcal`;
@@ -1445,6 +1598,46 @@
       renderWorkout();
       renderProgress();
     }
+
+    // ---------- Render Onboarding Live Preview ----------
+    function readOnboardingForm() {
+      return {
+        gender: document.getElementById('ob-gender').value,
+        age: Number(document.getElementById('ob-age').value) || 24,
+        height: Number(document.getElementById('ob-height').value) || 165,
+        startWeight: Number(document.getElementById('ob-start-w').value) || 80,
+        targetWeight: Number(document.getElementById('ob-target-w').value) || 63,
+        startWaist: Number(document.getElementById('ob-waist').value) || 95,
+        activity: Number(document.getElementById('ob-activity').value) || 1.375,
+        goalMode: document.getElementById('ob-goal-mode').value || 'cut_std',
+        meals: Number(document.getElementById('ob-meals').value) || 2
+      };
+    }
+
+    function renderPreviewCards(containerId, p) {
+      const t = computeNutritionPlan(p);
+      const grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = `
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+          <div class="text-[10px] text-slate-500">BMI / BMR / TDEE</div>
+          <div class="text-xs sm:text-sm font-bold mt-0.5">${t.bmi} • ${t.bmr}/${t.tdee}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="text-[10px] text-emerald-600 dark:text-emerald-400">แคลอรี/วัน (${t.meals} มื้อ)</div>
+          <div class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${t.kcal} (${Math.round(t.kcal / t.meals)}/มื้อ)</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30">
+          <div class="text-[10px] text-cyan-600 dark:text-cyan-400">โปรตีน / คาร์บ / ไขมัน</div>
+          <div class="text-xs sm:text-sm font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">P ${t.pro} • C ${t.carb} • F ${t.fat} ก.</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-violet-500/10 border border-violet-500/30">
+          <div class="text-[10px] text-violet-600 dark:text-violet-400">คาดการณ์ถึงเป้า</div>
+          <div class="text-xs sm:text-sm font-bold text-violet-600 dark:text-violet-400 mt-0.5">${t.etaDate} ${t.weeks > 0 ? `(~${t.weeks} วิค)` : ''}</div>
+        </div>
+      `;
+    }
+    function renderOnboardingPreview() { renderPreviewCards('ob-preview-grid', readOnboardingForm()); }
 
     // ---------- Render Tab 1: Home ----------
     function renderHome() {
@@ -1464,7 +1657,7 @@
       document.getElementById('kpi-start-w').textContent = `${p.startWeight.toFixed(1)} กก.`;
       document.getElementById('kpi-current-w').textContent = `${curW.toFixed(1)} กก.`;
       document.getElementById('kpi-target-w').textContent = `${p.targetWeight.toFixed(1)} กก.`;
-      document.getElementById('kpi-eta-text').textContent = `คาดการณ์ถึงเป้าหมาย: ${t.etaDate} (~${t.weeks} สัปดาห์)`;
+      document.getElementById('kpi-eta-text').textContent = `คาดการณ์ถึงเป้าหมาย: ${t.etaDate} ${t.weeks > 0 ? `(~${t.weeks} สัปดาห์)` : ''}`;
       document.getElementById('kpi-pct-text').textContent = `${pct}%`;
       document.getElementById('kpi-progress-bar').style.width = `${pct}%`;
 
@@ -1503,12 +1696,12 @@
         if (isDone) daysDone++;
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `flex-1 min-w-[44px] py-2 rounded-xl text-xs font-bold border transition ${isDone ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-500'}`;
+        b.className = `flex-1 min-w-[52px] py-2 rounded-xl text-xs font-bold border transition ${isDone ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-500'}`;
         b.textContent = d.short;
         b.onclick = () => {
           state.viewingWorkoutStage = activeStage;
           state.selectedWorkoutDayIdx = idx;
-          saveState();
+          persistStateToCloud();
           renderWorkout();
           switchTab('workout');
         };
@@ -1516,7 +1709,7 @@
       });
       document.getElementById('home-week-workout-count').textContent = `${daysDone}/${totalDays} วัน`;
       document.getElementById('home-cheat-badge').textContent = `${state.cheatCount || 0} / 2 มื้อ`;
-      document.getElementById('home-workout-stage-badge').textContent = `ระยะการฝึก: ระยะที่ ${activeStage} (${STAGE_META[activeStage]?.weeks || ''})`;
+      document.getElementById('home-workout-stage-badge').textContent = `ระยะการฝึก: ${STAGE_META[activeStage]?.short || 'ระยะที่ 1'}`;
 
       if (latest && prev) {
         const dW = (latest.weight - prev.weight).toFixed(1);
@@ -1543,7 +1736,7 @@
         card.innerHTML = `
           <div class="flex items-center justify-between gap-1 mb-1">
             <span class="text-xs font-bold">${phaseTitles[i]}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${passed ? 'bg-emerald-500 text-slate-950' : current ? 'bg-cyan-500 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${passed ? 'ผ่านแล้ว' : current ? 'ปัจจุบัน' : 'ถัดไป'}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${passed ? 'bg-emerald-500 text-slate-950' : current ? 'bg-cyan-500 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${passed ? 'ผ่านแล้ว' : current ? 'ระยะปัจจุบัน' : 'ถัดไป'}</span>
           </div>
           <div class="text-sm font-bold text-slate-900 dark:text-white">${fromW} → ${toW} กก.</div>
         `;
@@ -1554,7 +1747,8 @@
     // ---------- Render Tab 2: Food ----------
     function populateMealSelects() {
       const n = state?.profile?.meals || 2;
-      ['ai-res-meal', 'quick-meal-select', 'mf-meal'].forEach(id => {
+      if (quickSelectedMeal > n) quickSelectedMeal = 1;
+      ['ai-res-meal', 'mf-meal'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         const prevVal = sel.value;
@@ -1567,6 +1761,19 @@
         }
         if (prevVal && Number(prevVal) <= n) sel.value = prevVal;
       });
+
+      const pills = document.getElementById('quick-meal-pills');
+      if (pills) {
+        pills.innerHTML = '';
+        for (let i = 1; i <= n; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${quickSelectedMeal === i ? 'bg-emerald-500 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300'}`;
+          b.textContent = `มื้อ ${i}`;
+          b.onclick = () => { quickSelectedMeal = i; populateMealSelects(); };
+          pills.appendChild(b);
+        }
+      }
     }
 
     function renderFood() {
@@ -1623,7 +1830,7 @@
             `;
             row.querySelector('button').onclick = () => {
               state.mealsByDate[dateKey] = items.filter(x => x.id !== it.id);
-              saveState();
+              persistStateToCloud();
               renderFood();
               renderHome();
             };
@@ -1643,10 +1850,7 @@
           <div class="text-xs font-bold line-clamp-1">${f.name}</div>
           <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">${f.kcal} kcal <span class="text-slate-500 font-normal">• P ${f.pro}g C ${f.carb}g F ${f.fat}g</span></div>
         `;
-        btn.onclick = () => {
-          const mealNum = Number(document.getElementById('quick-meal-select').value || 1);
-          addFoodEntry({ ...f, meal: mealNum });
-        };
+        btn.onclick = () => addFoodEntry({ ...f, meal: quickSelectedMeal });
         qGrid.appendChild(btn);
       });
     }
@@ -1656,13 +1860,13 @@
       if (!state.mealsByDate) state.mealsByDate = {};
       if (!state.mealsByDate[dateKey]) state.mealsByDate[dateKey] = [];
       state.mealsByDate[dateKey].push({ id: `f_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, ...entry });
-      saveState();
+      persistStateToCloud();
       renderFood();
       renderHome();
       showToast(`เพิ่ม "${entry.name}" ลงมื้อที่ ${entry.meal} แล้ว`);
     }
 
-    // ---------- Render Tab 3: Unified Workout & 3-Stage Planner ----------
+    // ---------- Render Tab 3: Merged Workout + 3-Stage Planner ----------
     function syncDesignerInputsFromStage(stageNum) {
       const plan = state?.workoutPlans?.[stageNum];
       if (!plan || !plan.config) return;
@@ -1687,7 +1891,6 @@
       const plan = state.workoutPlans[viewStage];
       const meta = STAGE_META[viewStage];
 
-      // 3-Stage Switcher
       const switcher = document.getElementById('stage-switcher-grid');
       switcher.innerHTML = '';
       [1, 2, 3].forEach(num => {
@@ -1700,16 +1903,16 @@
         btn.className = `p-3 rounded-2xl border text-left transition ${isViewing ? 'border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 text-slate-700 dark:text-slate-300 hover:border-emerald-500/50'}`;
         btn.innerHTML = `
           <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-bold">${m.short} (${p?.config?.days || 4} วัน)</span>
+            <span class="text-xs font-bold">${m.short}</span>
             ${isActive ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950">กำลังฝึก</span>' : ''}
           </div>
-          <div class="text-[11px] opacity-80 mt-0.5">${m.sets} เซ็ต • พัก ${m.restSec} วิ • ${m.duration}</div>
+          <div class="text-[11px] opacity-80 mt-0.5">${p?.config?.days || 4} วัน • ${m.sets} เซ็ต • พัก ${m.restSec} วิ</div>
         `;
         btn.onclick = () => {
           state.viewingWorkoutStage = num;
           state.selectedWorkoutDayIdx = 0;
           syncDesignerInputsFromStage(num);
-          saveState();
+          persistStateToCloud();
           renderWorkout();
         };
         switcher.appendChild(btn);
@@ -1720,7 +1923,6 @@
       document.getElementById('w-stage-active-pill').classList.toggle('hidden', viewStage !== activeStage);
       document.getElementById('btn-set-active-stage').classList.toggle('hidden', viewStage === activeStage);
 
-      // Equipment & Constraint Summary Badges
       const badgesEl = document.getElementById('w-stage-badges');
       badgesEl.innerHTML = '';
       (plan.config.equipment || []).forEach(eq => {
@@ -1762,7 +1964,7 @@
           </div>
           <div class="text-[11px] opacity-80 truncate max-w-[130px] mt-0.5">${d.title}</div>
         `;
-        btn.onclick = () => { state.selectedWorkoutDayIdx = idx; saveState(); renderWorkout(); };
+        btn.onclick = () => { state.selectedWorkoutDayIdx = idx; persistStateToCloud(); renderWorkout(); };
         dayTabs.appendChild(btn);
       });
 
@@ -1788,17 +1990,17 @@
                 <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">${meta.sets} เซ็ต × ${ex.reps}</div>
               </div>
             </label>
-            <button type="button" class="btn-quick-rest px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-[11px] font-bold shrink-0">พัก ${meta.restSec} วิ</button>
+            <button type="button" class="btn-quick-rest px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-[11px] font-bold shrink-0">จับเวลาพัก</button>
           </div>
           <details class="mt-2.5">
-            <summary class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 cursor-pointer hover:text-emerald-500">ดูเทคนิคและจุดโฟกัสป้องกันบาดเจ็บ</summary>
+            <summary class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 cursor-pointer hover:text-emerald-500">ดูเทคนิคและจุดโฟกัส</summary>
             <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800">${ex.cue}</p>
           </details>
         `;
         card.querySelector('input[type="checkbox"]').onchange = (e) => {
           if (!plan.checked) plan.checked = {};
           plan.checked[checkKey] = e.target.checked;
-          saveState();
+          persistStateToCloud();
           renderWorkout();
           renderHome();
         };
@@ -1866,7 +2068,7 @@
           `;
           tr.querySelector('button').onclick = () => {
             state.checkins = state.checkins.filter(x => x.id !== c.id);
-            saveState();
+            persistStateToCloud();
             renderProgress();
             renderProgressChart();
             renderHome();
@@ -1969,29 +2171,7 @@
       };
     }
 
-    function renderCalcPreview() {
-      const p = readCalcForm();
-      const t = computeNutritionPlan(p);
-      const grid = document.getElementById('calc-preview-grid');
-      grid.innerHTML = `
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
-          <div class="text-[11px] text-slate-500">BMI / BMR / TDEE</div>
-          <div class="text-sm font-bold mt-0.5">${t.bmi} • ${t.bmr} / ${t.tdee}</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
-          <div class="text-[11px] text-emerald-600 dark:text-emerald-400">เป้าหมายต่อวัน</div>
-          <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${t.kcal} kcal (${Math.round(t.kcal / t.meals)}/มื้อ)</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30">
-          <div class="text-[11px] text-cyan-600 dark:text-cyan-400">โปรตีน / คาร์บ / ไขมัน</div>
-          <div class="text-sm font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">P ${t.pro} • C ${t.carb} • F ${t.fat} ก.</div>
-        </div>
-        <div class="p-3 rounded-2xl bg-violet-500/10 border border-violet-500/30">
-          <div class="text-[11px] text-violet-600 dark:text-violet-400">คาดการณ์ถึงเป้า</div>
-          <div class="text-sm font-bold text-violet-600 dark:text-violet-400 mt-0.5">${t.etaDate} (~${t.weeks} สัปดาห์)</div>
-        </div>
-      `;
-    }
+    function renderCalcPreview() { renderPreviewCards('calc-preview-grid', readCalcForm()); }
 
     // ---------- Event Listeners ----------
     document.querySelectorAll('.pill-tab, .mobile-tab').forEach(btn => {
@@ -2009,16 +2189,13 @@
     document.getElementById('btn-google-login').addEventListener('click', async () => {
       if (!fbAuth) {
         showToast('กรุณาตั้งค่า Firebase Config ก่อนเข้าสู่ระบบด้วย Google หรือใช้โหมดออฟไลน์', 'warning');
-        document.getElementById('settings-modal').classList.remove('hidden');
+        openSettings();
         return;
       }
       const provider = new GoogleAuthProvider();
       try {
-        if (redirectToggle.checked) {
-          await signInWithRedirect(fbAuth, provider);
-        } else {
-          await signInWithPopup(fbAuth, provider);
-        }
+        if (redirectToggle.checked) await signInWithRedirect(fbAuth, provider);
+        else await signInWithPopup(fbAuth, provider);
       } catch (err) {
         showToast(`เข้าสู่ระบบไม่สำเร็จ (${err.code || err.message}) ลองเปิดโหมด Redirect หรือใช้ Local Mode`, 'error');
       }
@@ -2026,23 +2203,25 @@
 
     document.getElementById('btn-local-mode').addEventListener('click', () => {
       isLocalMode = true;
-      enterAuthenticatedApp(null);
+      isCloudHydrated = true;
+      const raw = safeGetLS(LS_LOCAL_GUEST_KEY);
+      state = raw ? { ...createEmptyState(), ...JSON.parse(raw) } : createEmptyState();
+      enterAppShellUI(null);
       showToast('เข้าสู่โหมดออฟไลน์บนเครื่องนี้เรียบร้อยแล้ว');
     });
 
     document.getElementById('btn-sign-out').addEventListener('click', handleSignOut);
 
-    // Settings Modal Events
+    // Settings Modal & Banner Events
     const settingsModal = document.getElementById('settings-modal');
-    const openSettings = () => { updateGeminiKeyStatusUI(); settingsModal.classList.remove('hidden'); };
-    const closeSettings = () => settingsModal.classList.add('hidden');
     document.getElementById('btn-open-settings').addEventListener('click', openSettings);
     document.getElementById('btn-auth-settings').addEventListener('click', openSettings);
     document.getElementById('btn-food-open-key').addEventListener('click', openSettings);
+    document.getElementById('btn-banner-open-rules').addEventListener('click', openSettings);
     document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
     settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
 
-    // Workout Planner Pop-up Modal Events (Backdrop + ESC)
+    // Workout Planner Pop-up Modal Events
     const plannerModal = document.getElementById('workout-planner-modal');
     document.getElementById('btn-open-planner-modal').addEventListener('click', openPlannerModal);
     document.getElementById('btn-close-planner-modal').addEventListener('click', closePlannerModal);
@@ -2056,11 +2235,7 @@
       }
     });
 
-    // Theme Events
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', true);
-    });
-    document.getElementById('modal-theme-toggle').addEventListener('click', () => {
       applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', true);
     });
 
@@ -2092,7 +2267,7 @@
       showToast('ล้าง Gemini API Key แล้ว');
     });
 
-    // Firebase Config Events
+    // Firebase Config, Rules & Cloud Write/Read Test
     document.getElementById('btn-save-fb-config').addEventListener('click', () => {
       const raw = document.getElementById('fb-config-input').value.trim();
       try {
@@ -2100,26 +2275,53 @@
         if (!parsed.apiKey || !parsed.projectId) throw new Error('missing');
         safeSetLS(LS_FB_CONFIG_KEY, JSON.stringify(parsed));
         showToast('บันทึก Firebase Config แล้ว กำลังรีโหลด...');
-        setTimeout(() => location.reload(), 800);
+        setTimeout(() => location.reload(), 700);
       } catch {
-        showToast('รูปแบบ JSON ไม่ถูกต้อง กรุณาตรวจสอบเครื่องหมายคำพูดและปีกกา', 'error');
+        showToast('รูปแบบ JSON ไม่ถูกต้อง กรุณาตรวจสอบปีกกาและเครื่องหมายคำพูด', 'error');
       }
     });
     document.getElementById('btn-clear-fb-config').addEventListener('click', () => {
       safeRemoveLS(LS_FB_CONFIG_KEY);
       document.getElementById('fb-config-input').value = '';
       showToast('ล้าง Firebase Config แล้ว กำลังรีโหลด...');
-      setTimeout(() => location.reload(), 800);
+      setTimeout(() => location.reload(), 700);
     });
     document.getElementById('btn-copy-rules').addEventListener('click', () => {
-      const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}`;
+      const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /artifacts/{appId}/users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}`;
       const ta = document.createElement('textarea');
       ta.value = rules;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       ta.remove();
-      showToast('คัดลอก Firestore Rules ลงคลิปบอร์ดแล้ว');
+      showToast('คัดลอก Multi-User Firestore Rules แล้ว');
+    });
+    document.getElementById('btn-test-cloud').addEventListener('click', async () => {
+      const box = document.getElementById('cloud-test-result');
+      box.classList.remove('hidden');
+      if (!fbDb || !currentUser || isLocalMode) {
+        box.className = 'text-[11px] p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300';
+        box.textContent = 'กรุณาตั้งค่า Firebase Config และเข้าสู่ระบบด้วย Google ก่อนทดสอบครับ';
+        return;
+      }
+      box.className = 'text-[11px] p-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-600 dark:text-cyan-300';
+      box.textContent = 'กำลังทดสอบเขียนและอ่านข้อมูลบน Firestore...';
+      try {
+        const ref = getUserDocRef(currentUser.uid);
+        const ts = new Date().toISOString();
+        await setDoc(ref, { lastCloudTestAt: ts, ownerUid: currentUser.uid }, { merge: true });
+        const snap = await getDoc(ref);
+        if (snap.exists() && snap.data().lastCloudTestAt === ts) {
+          box.className = 'text-[11px] p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300';
+          box.textContent = `สำเร็จ! บันทึกและอ่านข้อมูลจาก ${getUserDocPathParts(currentUser.uid).join('/')} ได้ปกติ`;
+          setCloudErrorBanner(false);
+        } else {
+          throw new Error('อ่านข้อมูลกลับไม่ตรงกับที่บันทึก');
+        }
+      } catch (err) {
+        box.className = 'text-[11px] p-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-300';
+        box.textContent = `ทดสอบไม่ผ่าน: ${err.code || err.message} (กรุณากดคัดลอก Multi-User Rules ไปวางใน Firebase Console)`;
+      }
     });
 
     // Export / Import JSON
@@ -2136,11 +2338,11 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const imported = JSON.parse(reader.result);
           state = { ...createEmptyState(), ...imported };
-          saveState();
+          await persistStateToCloud({ forceImmediate: true });
           refreshAuthenticatedView();
           showToast('นำเข้าข้อมูลจากไฟล์ JSON สำเร็จ!');
         } catch {
@@ -2150,28 +2352,27 @@
       reader.readAsText(file);
     });
 
-    // Onboarding Submit
-    document.getElementById('onboarding-form').addEventListener('submit', (e) => {
+    // Onboarding Events (Awaited Firestore Write)
+    document.getElementById('onboarding-form').addEventListener('input', renderOnboardingPreview);
+    document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const profile = {
-        gender: document.getElementById('ob-gender').value,
-        age: Number(document.getElementById('ob-age').value) || 24,
-        height: Number(document.getElementById('ob-height').value) || 165,
-        startWeight: Number(document.getElementById('ob-start-w').value) || 80,
-        targetWeight: Number(document.getElementById('ob-target-w').value) || 63,
-        startWaist: Number(document.getElementById('ob-waist').value) || 95,
-        activity: Number(document.getElementById('ob-activity').value) || 1.375,
-        goalMode: document.getElementById('ob-goal-mode').value || 'cut_std',
-        meals: Number(document.getElementById('ob-meals').value) || 2
-      };
-      state.profile = profile;
-      state.targets = computeNutritionPlan(profile);
-      state.onboarded = true;
-      state.checkins = [{ id: `ci_${Date.now()}`, date: todayStr(), weight: profile.startWeight, waist: profile.startWaist, note: 'น้ำหนักเริ่มต้น' }];
-      ensureWorkoutPlansExist();
-      saveState();
-      refreshAuthenticatedView();
-      showToast('สร้างแผนส่วนตัวของคุณเรียบร้อยแล้ว!');
+      const btn = document.getElementById('btn-ob-submit');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึกแผนลงฐานข้อมูล...';
+      try {
+        const profile = readOnboardingForm();
+        state.profile = profile;
+        state.targets = computeNutritionPlan(profile);
+        state.onboarded = true;
+        state.checkins = [{ id: `ci_${Date.now()}`, date: todayStr(), weight: profile.startWeight, waist: profile.startWaist, note: 'น้ำหนักเริ่มต้น' }];
+        ensureWorkoutPlansExist();
+        const ok = await persistStateToCloud({ forceImmediate: true });
+        refreshAuthenticatedView();
+        showToast(ok ? 'สร้างและบันทึกแผนลงคลาวด์เรียบร้อยแล้ว!' : 'สร้างแผนแล้ว (แต่บันทึกคลาวด์ไม่สำเร็จ กรุณาเช็ก Rules)', ok ? 'success' : 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'คำนวณแผนและเริ่มใช้งานทันที';
+      }
     });
 
     // Food Events
@@ -2188,12 +2389,9 @@
       });
       e.target.reset();
     });
-    document.getElementById('btn-cheat-plus').addEventListener('click', () => {
-      state.cheatCount = (state.cheatCount || 0) + 1; saveState(); renderFood(); renderHome();
-    });
-    document.getElementById('btn-cheat-minus').addEventListener('click', () => {
-      state.cheatCount = Math.max(0, (state.cheatCount || 0) - 1); saveState(); renderFood(); renderHome();
-    });
+    document.getElementById('btn-cheat-plus').addEventListener('click', () => { state.cheatCount = (state.cheatCount || 0) + 1; persistStateToCloud(); renderFood(); renderHome(); });
+    document.getElementById('btn-cheat-minus').addEventListener('click', () => { state.cheatCount = Math.max(0, (state.cheatCount || 0) - 1); persistStateToCloud(); renderFood(); renderHome(); });
+    document.getElementById('btn-cheat-reset').addEventListener('click', () => { state.cheatCount = 0; persistStateToCloud(); renderFood(); renderHome(); showToast('รีเซ็ตโควตา Cheat Meal แล้ว'); });
 
     // AI Photo Resize (Max 1024px) & Gemini API Call
     document.getElementById('ai-food-photo').addEventListener('change', (e) => {
@@ -2254,7 +2452,7 @@
         const model = getActiveGeminiModel();
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const parts = [{
-          text: `วิเคราะห์อาหารต่อไปนี้เป็นภาษาไทยและตอบกลับเป็น JSON เท่านั้นในรูปแบบ {"name":"ชื่อเมนู","kcal":ตัวเลข,"pro":ตัวเลข,"carb":ตัวเลข,"fat":ตัวเลข,"advice":"คำแนะนำสั้นๆ 1 ประโยคสำหรับคนลดไขมัน"} คำอธิบาย: ${promptText || 'ดูจากรูปภาพ'}`
+          text: `วิเคราะห์อาหารต่อไปนี้เป็นภาษาไทยและตอบกลับเป็น JSON เท่านั้นในรูปแบบ {"name":"ชื่อเมนู","kcal":ตัวเลข,"protein":ตัวเลข,"carbs":ตัวเลข,"fat":ตัวเลข,"advice":"คำแนะนำสั้นๆ 1 ประโยคสำหรับคนลดไขมัน"} คำอธิบาย: ${promptText || 'ดูจากรูปภาพ'}`
         }];
         if (aiPhotoBase64) parts.push({ inlineData: { mimeType: aiPhotoMime, data: aiPhotoBase64 } });
 
@@ -2273,8 +2471,8 @@
 
         document.getElementById('ai-res-name').value = parsed.name || promptText || 'อาหารจากภาพ';
         document.getElementById('ai-res-kcal').value = Math.round(parsed.kcal || 0);
-        document.getElementById('ai-res-pro').value = Math.round(parsed.pro || 0);
-        document.getElementById('ai-res-carb').value = Math.round(parsed.carb || 0);
+        document.getElementById('ai-res-pro').value = Math.round(parsed.protein ?? parsed.pro ?? 0);
+        document.getElementById('ai-res-carb').value = Math.round(parsed.carbs ?? parsed.carb ?? 0);
         document.getElementById('ai-res-fat').value = Math.round(parsed.fat || 0);
         document.getElementById('ai-res-advice').textContent = parsed.advice || '';
         document.getElementById('ai-result-box').classList.remove('hidden');
@@ -2305,7 +2503,7 @@
       const cfg = getDesignerFormConfig();
       state.workoutPlans = buildAllStagePlans(cfg);
       state.selectedWorkoutDayIdx = 0;
-      saveState();
+      persistStateToCloud();
       closePlannerModal();
       renderWorkout();
       renderHome();
@@ -2320,7 +2518,7 @@
       state.workoutPlans[stageNum] = buildStagePlan(stageNum, cfg);
       state.viewingWorkoutStage = stageNum;
       state.selectedWorkoutDayIdx = 0;
-      saveState();
+      persistStateToCloud();
       closePlannerModal();
       renderWorkout();
       renderHome();
@@ -2330,7 +2528,7 @@
     document.getElementById('btn-set-active-stage').addEventListener('click', () => {
       if (!state) return;
       state.activeWorkoutStage = state.viewingWorkoutStage || 1;
-      saveState();
+      persistStateToCloud();
       renderWorkout();
       renderHome();
       showToast(`ตั้งระยะที่ ${state.activeWorkoutStage} เป็นระยะที่กำลังฝึกอยู่แล้ว!`);
@@ -2341,7 +2539,7 @@
       const s = state.viewingWorkoutStage || 1;
       if (state.workoutPlans?.[s]) {
         state.workoutPlans[s].checked = {};
-        saveState();
+        persistStateToCloud();
         renderWorkout();
         renderHome();
         showToast(`ล้างเช็กลิสต์ระยะที่ ${s} เรียบร้อยแล้ว`);
@@ -2371,7 +2569,7 @@
         waist: Number(document.getElementById('ci-waist').value),
         note: document.getElementById('ci-note').value.trim()
       });
-      saveState();
+      persistStateToCloud();
       renderProgress();
       renderHome();
       document.getElementById('ci-weight').value = '';
@@ -2380,22 +2578,32 @@
       showToast('บันทึกน้ำหนักและรอบเอวเรียบร้อยแล้ว!');
     });
 
-    // Smart Auto-Planner Form Events
+    // Smart Auto-Planner Form Events (Awaited Firestore Write)
     document.getElementById('calc-form').addEventListener('input', renderCalcPreview);
-    document.getElementById('calc-form').addEventListener('submit', (e) => {
+    document.getElementById('calc-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state) return;
-      const p = readCalcForm();
-      state.profile = p;
-      state.targets = computeNutritionPlan(p);
-      saveState();
-      renderAll();
-      showToast('อัปเดตเป้าหมายและแผนทั้งแอปเรียบร้อยแล้ว!');
+      const btn = document.getElementById('btn-calc-submit');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึกเป้าหมายลงคลาวด์...';
+      try {
+        const p = readCalcForm();
+        state.profile = p;
+        state.targets = computeNutritionPlan(p);
+        state.onboarded = true;
+        const ok = await persistStateToCloud({ forceImmediate: true });
+        renderAll();
+        showToast(ok ? 'อัปเดตและบันทึกเป้าหมายลงคลาวด์เรียบร้อยแล้ว!' : 'อัปเดตในเครื่องแล้ว (แต่บันทึกคลาวด์ไม่สำเร็จ กรุณาเช็ก Rules)', ok ? 'success' : 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'บันทึกเป้าหมายและอัปเดตทั้งแอปทันที';
+      }
     });
 
     // Boot Application
     initFirebaseSafe();
     updateGeminiKeyStatusUI();
+    updateOwnerInfoUI();
   </script>
 </body>
 </html>
