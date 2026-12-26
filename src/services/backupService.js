@@ -1,0 +1,49 @@
+/**
+ * JSON Backup Export & Restore Service.
+ */
+
+import { appStore, createEmptyState } from '../store/appState.js';
+import { todayStr } from '../utils/format.js';
+import { persistStateToCloud } from './firebaseService.js';
+
+/**
+ * Downloads the current user state as a formatted JSON file.
+ * @returns {boolean} True if export started, false if no state exists.
+ */
+export function exportStateAsJson() {
+  if (!appStore.state) return false;
+
+  const blob = new Blob([JSON.stringify(appStore.state, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = `lean65_backup_${todayStr()}.json`;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
+
+/**
+ * Reads a backup JSON File, merges it into `appStore.state`, and persists immediately.
+ * @param {File} file
+ * @returns {Promise<void>}
+ */
+export function importStateFromJsonFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์ได้'));
+    reader.onload = async () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        appStore.state = { ...createEmptyState(), ...imported };
+        await persistStateToCloud({ forceImmediate: true });
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.readAsText(file);
+  });
+}

@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Lean65 Tracker — Custom Stylesheet
+   ========================================================================== */
+
+body {
+  font-family: 'Prompt', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars on horizontal pill/day strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Desktop / Tablet top navigation pill active state */
+.pill-tab.active {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #020617 !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+}
+
+/* Mobile bottom navigation active state */
+.mobile-tab.active {
+  color: #10b981 !important;
+}
+
+.mobile-tab.active .mobile-tab-indicator {
+  opacity: 1 !important;
+  transform: scaleX(1) !important;
+}
+
+/* Transitions & Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 0.22s ease-out;
+}
+
+.animate-modal {
+  animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}

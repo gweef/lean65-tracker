@@ -1,0 +1,245 @@
+/**
+ * Workout progression metadata, labels, and exercise library.
+ * สามารถเพิ่มท่าฝึก อุปกรณ์ หรือข้อจำกัดอาการบาดเจ็บใหม่ได้ที่ไฟล์นี้
+ */
+
+export const STAGE_META = {
+  1: {
+    num: 1,
+    short: 'ระยะที่ 1: ปรับตัว',
+    title: 'ระยะที่ 1: ปรับตัวและสร้างนิสัย',
+    weeks: 'สัปดาห์ที่ 1–2 • แรงต้านต่ำ',
+    sets: 2,
+    restSec: 90,
+    rir: 'RIR 2–3',
+    duration: '25–30 นาที',
+  },
+  2: {
+    num: 2,
+    short: 'ระยะที่ 2: สร้างกล้าม',
+    title: 'ระยะที่ 2: สร้างกล้ามเนื้อและเพิ่มความทนทาน',
+    weeks: 'สัปดาห์ที่ 3–6 • ปานกลาง',
+    sets: 3,
+    restSec: 60,
+    rir: 'RIR 1–2',
+    duration: '35–45 นาที',
+  },
+  3: {
+    num: 3,
+    short: 'ระยะที่ 3: เข้มข้นลีน',
+    title: 'ระยะที่ 3: เข้มข้นและลีนกระชับ',
+    weeks: 'สัปดาห์ที่ 7+ • เข้มข้นสูง',
+    sets: 4,
+    restSec: 45,
+    rir: 'RIR 0–1',
+    duration: '45–60 นาที',
+  },
+};
+
+export const EQUIPMENT_LABELS = {
+  bodyweight: 'ตัวเปล่า',
+  dumbbell: 'ดัมเบล',
+  kettlebell: 'เคตเทิลเบล',
+  band: 'ยางยืด',
+  gym: 'เครื่องยิม',
+};
+
+export const CONSTRAINT_LABELS = {
+  knee_pain: 'เลี่ยงลงเข่า',
+  back_pain: 'เลี่ยงลงหลังล่าง',
+  wrist_pain: 'เลี่ยงลงข้อมือ',
+  shoulder_pain: 'เลี่ยงดันเหนือหัว',
+  pm25_indoor: 'ในห้อง (หลบ PM 2.5)',
+};
+
+/**
+ * 16-Exercise library categorized by movement pattern:
+ * push | pull | legs | core | cardio
+ */
+export const EXERCISE_LIBRARY = [
+  // PUSH (4)
+  {
+    id: 'incline_pushup',
+    name: 'วิดพื้นเอียง (Incline Push-Up)',
+    category: 'push',
+    equipment: ['bodyweight'],
+    avoidIf: ['wrist_pain'],
+    stage1: '8–10 ครั้ง (ขอบโต๊ะ)',
+    stage2: '10–12 ครั้ง (ระดับต่ำ)',
+    stage3: '12–15 ครั้ง (พื้นราบ)',
+    cue: 'วางมือระดับอกล่าง เกร็งลำตัวตรง ลดแรงต้านข้อไหล่ช่วงเริ่มต้น',
+  },
+  {
+    id: 'floor_press',
+    name: 'นอนดันน้ำหนักพื้น (Floor Press)',
+    category: 'push',
+    equipment: ['dumbbell', 'kettlebell', 'band', 'gym'],
+    avoidIf: [],
+    stage1: '10 ครั้ง',
+    stage2: '10–12 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'นอนหงายชันเข่า ศอกทำมุม 45° กับลำตัว ปลอดภัยต่อหลังล่างและข้อไหล่',
+  },
+  {
+    id: 'seated_shoulder_press',
+    name: 'นั่งดันไหล่ (Seated Overhead Press)',
+    category: 'push',
+    equipment: ['dumbbell', 'kettlebell', 'band', 'gym'],
+    avoidIf: ['shoulder_pain'],
+    stage1: '10 ครั้ง',
+    stage2: '10–12 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'นั่งหลังตรง เกร็งหน้าท้องไม่แอ่นหลัง ดันน้ำหนักขึ้นตรงเหนือศีรษะ',
+  },
+  {
+    id: 'band_triceps_pushdown',
+    name: 'กดหลังแขน (Triceps Pushdown)',
+    category: 'push',
+    equipment: ['band', 'dumbbell', 'gym'],
+    avoidIf: [],
+    stage1: '10–12 ครั้ง',
+    stage2: '12–15 ครั้ง',
+    stage3: '15 ครั้ง',
+    cue: 'ล็อกศอกแนบลำตัว กดแขนลงจนตึงเพื่อโฟกัสกล้ามเนื้อหลังแขน',
+  },
+
+  // PULL (4)
+  {
+    id: 'band_lat_pulldown',
+    name: 'ดึงยางยืด/เคเบิลสร้างหลัง (Lat Pulldown)',
+    category: 'pull',
+    equipment: ['band', 'gym'],
+    avoidIf: [],
+    stage1: '10–12 ครั้ง',
+    stage2: '12–15 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'อกผาย บีบสะบักลงด้านล่าง ดึงศอกชิดลำตัว ปลอดภัยต่อเข่าและหลังล่าง',
+  },
+  {
+    id: 'one_arm_row',
+    name: 'ดึงน้ำหนักมือเดียว (One-Arm Row)',
+    category: 'pull',
+    equipment: ['dumbbell', 'kettlebell', 'gym'],
+    avoidIf: ['back_pain'],
+    stage1: '10 ครั้ง/ข้าง',
+    stage2: '10–12 ครั้ง/ข้าง',
+    stage3: '12–15 ครั้ง/ข้าง',
+    cue: 'มืออีกข้างค้ำเก้าอี้หรือเข่า รักษาหลังตรง ดึงศอกเฉียงเข้าหาสะโพก',
+  },
+  {
+    id: 'band_face_pull',
+    name: 'ดึงยางยืดเข้าหาหน้าผาก (Face Pull)',
+    category: 'pull',
+    equipment: ['band', 'gym'],
+    avoidIf: [],
+    stage1: '12 ครั้ง',
+    stage2: '15 ครั้ง',
+    stage3: '15–20 ครั้ง',
+    cue: 'กางศอกออกดึงเข้าหาหน้าผาก บีบสะบัก แก้ไหล่ห่อหลังค่อมจากการนั่งนาน',
+  },
+  {
+    id: 'prone_ytw',
+    name: 'นอนคว่ำกางแขนบริหารหลัง (Prone Y-T-W)',
+    category: 'pull',
+    equipment: ['bodyweight'],
+    avoidIf: [],
+    stage1: '8–10 ครั้ง',
+    stage2: '10–12 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'นอนคว่ำบนพื้น ยกอกเล็กน้อย กางแขนเป็นตัว Y-T-W สร้างกล้ามเนื้อหลังส่วนบน',
+  },
+
+  // LEGS (3)
+  {
+    id: 'goblet_squat',
+    name: 'สควอท (Bodyweight / Goblet Squat)',
+    category: 'legs',
+    equipment: ['bodyweight', 'dumbbell', 'kettlebell', 'gym'],
+    avoidIf: ['knee_pain'],
+    stage1: '10 ครั้ง',
+    stage2: '10–12 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'เปิดปลายเท้าออกเล็กน้อย ทิ้งสะโพกไปด้านหลัง ให้เข่าชี้ไปทางเดียวกับปลายเท้า',
+  },
+  {
+    id: 'glute_bridge',
+    name: 'นอนหงายยกสะโพก (Glute Bridge)',
+    category: 'legs',
+    equipment: ['bodyweight', 'dumbbell', 'kettlebell', 'band'],
+    avoidIf: [],
+    stage1: '12 ครั้ง',
+    stage2: '15 ครั้ง',
+    stage3: '15–20 ครั้ง',
+    cue: 'ดันส้นเท้ายกสะโพกขึ้นเกร็งก้นค้าง 1 วิ ปลอดภัยต่อข้อเข่าและหลังล่าง 100%',
+  },
+  {
+    id: 'romanian_deadlift',
+    name: 'พับสะโพกหลังตรง (Romanian Deadlift)',
+    category: 'legs',
+    equipment: ['dumbbell', 'kettlebell', 'band', 'gym'],
+    avoidIf: ['back_pain'],
+    stage1: '10 ครั้ง',
+    stage2: '12 ครั้ง',
+    stage3: '12–15 ครั้ง',
+    cue: 'งอเข่าเล็กน้อย ดันก้นไปด้านหลังให้ตึงหลังขา ห้ามก้มหลังงอ',
+  },
+
+  // CORE (2)
+  {
+    id: 'dead_bug',
+    name: 'เกร็งท้องสลับแขนขา (Dead Bug)',
+    category: 'core',
+    equipment: ['bodyweight'],
+    avoidIf: [],
+    stage1: '8 ครั้ง/ข้าง',
+    stage2: '10 ครั้ง/ข้าง',
+    stage3: '12–15 ครั้ง/ข้าง',
+    cue: 'กดหลังล่างแนบพื้นตลอดเวลา เหยียดแขน-ขาฝั่งตรงข้ามช้าๆ ลดพุงโดยไม่ปวดหลัง',
+  },
+  {
+    id: 'plank_hold',
+    name: 'แพลงก์เกร็งแกนกลาง (Plank)',
+    category: 'core',
+    equipment: ['bodyweight'],
+    avoidIf: ['wrist_pain'],
+    stage1: '20–30 วิ',
+    stage2: '35–45 วิ',
+    stage3: '45–60 วิ',
+    cue: 'เกร็งก้นและหน้าท้อง ไม่ปล่อยสะโพกตกหรือโด่งเกินไป (วางศอกแทนมือได้)',
+  },
+
+  // CARDIO (3)
+  {
+    id: 'kettlebell_swing',
+    name: 'เหวี่ยงเคตเทิลเบล (Two-Hand Swing)',
+    category: 'cardio',
+    equipment: ['kettlebell', 'dumbbell'],
+    avoidIf: ['back_pain'],
+    stage1: '20 วิ (พัก 40 วิ)',
+    stage2: '30 วิ (พัก 30 วิ)',
+    stage3: '40 วิ (พัก 20 วิ)',
+    cue: 'ใช้แรงสะบัดสะโพกเหวี่ยงน้ำหนักขึ้นระดับอก ไม่ใช้แขนดึง เผาผลาญไขมันสูง',
+  },
+  {
+    id: 'indoor_shadowbox_march',
+    name: 'เดินยกเข่าชกลมในห้อง (Low-Impact March & Box)',
+    category: 'cardio',
+    equipment: ['bodyweight'],
+    avoidIf: [],
+    stage1: '30 วิ (พัก 30 วิ)',
+    stage2: '45 วิ (พัก 15 วิ)',
+    stage3: '60 วิ (พัก 15 วิ)',
+    cue: 'ย่ำเท้ายกเข่าสลับชกตรงไปด้านหน้า ไม่กระโดด ไร้แรงกระแทกและหลบฝุ่น PM 2.5',
+  },
+  {
+    id: 'incline_treadmill',
+    name: 'เดินชันลู่วิ่งในห้องแอร์ (Incline Walk)',
+    category: 'cardio',
+    equipment: ['gym'],
+    avoidIf: ['pm25_indoor'],
+    stage1: '15–20 นาที (ชัน 5%)',
+    stage2: '20–25 นาที (ชัน 8%)',
+    stage3: '25–30 นาที (ชัน 10%)',
+    cue: 'เดินเร็ว 4–5 กม./ชม. ไม่จับราวแน่นเกินไป เผาผลาญไขมันสูงและถนอมเข่า',
+  },
+];

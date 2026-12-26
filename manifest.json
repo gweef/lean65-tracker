@@ -1,0 +1,10 @@
+{
+  "name": "Lean65 Tracker — โภชนาการ AI & แผนฝึก 3 ระยะ",
+  "short_name": "Lean65",
+  "description": "ระบบติดตามโภชนาการด้วย Gemini AI และแผนฝึกออกกำลังกาย 3 ระยะ (Multi-User Firebase Sync)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "th"
+}
