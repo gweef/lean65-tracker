@@ -1,13 +1,14 @@
 /**
  * JSON Backup Export & Restore Service.
+ * Exports and restores both main user state and Quick Menu items to Firestore/localStorage.
  */
 
 import { appStore, createEmptyState } from '../store/appState.js';
 import { todayStr } from '../utils/format.js';
-import { persistStateToCloud } from './firebaseService.js';
+import { persistQuickFoodsToCloud, persistStateToCloud } from './firebaseService.js';
 
 /**
- * Downloads the current user state as a formatted JSON file.
+ * Downloads the current user state (including Quick Menu items) as a formatted JSON file.
  * @returns {boolean} True if export started, false if no state exists.
  */
 export function exportStateAsJson() {
@@ -26,7 +27,8 @@ export function exportStateAsJson() {
 }
 
 /**
- * Reads a backup JSON File, merges it into `appStore.state`, and persists immediately.
+ * Reads a backup JSON File, merges it into `appStore.state`, and persists both
+ * the main state doc and dedicated Quick Menu doc immediately.
  * @param {File} file
  * @returns {Promise<void>}
  */
@@ -38,7 +40,10 @@ export function importStateFromJsonFile(file) {
       try {
         const imported = JSON.parse(reader.result);
         appStore.state = { ...createEmptyState(), ...imported };
-        await persistStateToCloud({ forceImmediate: true });
+        await Promise.all([
+          persistStateToCloud({ forceImmediate: true }),
+          persistQuickFoodsToCloud({ forceImmediate: true }),
+        ]);
         resolve();
       } catch (err) {
         reject(err);

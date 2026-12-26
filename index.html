@@ -627,7 +627,14 @@
                 <div><label for="ai-res-fat" class="block text-[10px] text-slate-500">ไขมัน (ก.)</label><input id="ai-res-fat" type="number" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-bold" /></div>
               </div>
               <p id="ai-res-advice" class="text-xs text-slate-600 dark:text-slate-300"></p>
-              <button id="btn-add-ai-meal" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">+ เพิ่มลงมื้ออาหาร</button>
+              <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="ai-save-to-quick" type="checkbox" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                <span>บันทึกเมนูนี้เข้า <strong>ปุ่มลัดเมนู</strong> ด้วย</span>
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button id="btn-add-ai-meal" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">+ เพิ่มลงมื้ออาหาร</button>
+                <button id="btn-save-ai-quick" type="button" class="py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-bold text-xs transition">★ เก็บเป็นปุ่มลัด</button>
+              </div>
             </div>
           </section>
 
@@ -668,9 +675,38 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold">ปุ่มลัดเมนูงบประหยัด (แตะเพิ่มทันที)</h3>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h3 class="text-sm font-bold">ปุ่มลัดเมนู (แตะเพิ่มทันที)</h3>
+                  <span id="quick-food-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+                  <span id="quick-food-sync-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Local Mode</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-toggle-add-quick" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold transition">+ เพิ่มเมนูลัด</button>
+                  <button id="btn-reset-quick-foods" type="button" title="คืนค่าเมนูลัดเริ่มต้น" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:text-amber-500 text-slate-500 dark:text-slate-400 text-[11px] font-semibold transition">รีเซ็ตเริ่มต้น</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>เลือกมื้อปลายทางสำหรับแตะเพิ่ม:</span>
                 <div id="quick-meal-pills" class="flex gap-1"></div>
               </div>
+
+              <!-- Collapsible Inline Form: Add Quick Menu Item Directly -->
+              <form id="quick-food-add-form" class="hidden p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/25 space-y-2 animate-fade">
+                <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">เพิ่มปุ่มลัดเมนูใหม่</div>
+                <input id="qf-name" type="text" placeholder="ชื่อเมนูลัด (เช่น ข้าวอกไก่พริกไทยดำ)" required class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs" />
+                <div class="grid grid-cols-4 gap-1.5">
+                  <input id="qf-kcal" type="number" min="0" placeholder="kcal" required class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs" />
+                  <input id="qf-pro" type="number" min="0" placeholder="โปรตีน" value="0" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs" />
+                  <input id="qf-carb" type="number" min="0" placeholder="คาร์บ" value="0" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs" />
+                  <input id="qf-fat" type="number" min="0" placeholder="ไขมัน" value="0" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs" />
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button id="btn-cancel-add-quick" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold transition">ยกเลิก</button>
+                  <button type="submit" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">บันทึกเมนูลัด</button>
+                </div>
+              </form>
+
               <div id="quick-food-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </section>
 
@@ -688,7 +724,14 @@
                     <input id="mf-carb" type="number" placeholder="คาร์บ" value="0" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-2.5 py-2 text-xs" />
                     <input id="mf-fat" type="number" placeholder="ไขมัน" value="0" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 px-2.5 py-2 text-xs" />
                   </div>
-                  <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">+ บันทึกเมนูนี้</button>
+                  <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                    <input id="mf-save-to-quick" type="checkbox" class="w-4 h-4 rounded accent-emerald-500 shrink-0" />
+                    <span>บันทึกเมนูนี้เข้า <strong>ปุ่มลัดเมนู</strong> ด้วย</span>
+                  </label>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">+ บันทึกเมนูนี้</button>
+                    <button id="btn-save-manual-quick" type="button" class="py-2.5 px-3.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-bold text-xs transition">★ เก็บเป็นปุ่มลัด</button>
+                  </div>
                 </form>
               </div>
 

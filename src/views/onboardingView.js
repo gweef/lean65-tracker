@@ -3,7 +3,10 @@
  */
 
 import { getActivityMeta, normalizeProfile } from '../data/profiles.js';
-import { persistStateToCloud } from '../services/firebaseService.js';
+import {
+  persistQuickFoodsToCloud,
+  persistStateToCloud,
+} from '../services/firebaseService.js';
 import { computeNutritionPlan } from '../services/nutritionEngine.js';
 import { syncWorkoutPlansWithProfile } from '../services/workoutEngine.js';
 import { appStore } from '../store/appState.js';
@@ -128,7 +131,10 @@ export function initOnboardingEvents({ onOnboardComplete }) {
       // Build workout plans tailored to the user's Activity Level + IF protocol
       syncWorkoutPlansWithProfile(appStore.state, { resetActiveStage: true });
 
-      const ok = await persistStateToCloud({ forceImmediate: true });
+      const [ok] = await Promise.all([
+        persistStateToCloud({ forceImmediate: true }),
+        persistQuickFoodsToCloud({ forceImmediate: true }),
+      ]);
       onOnboardComplete?.();
       showToast(
         ok

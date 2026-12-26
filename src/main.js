@@ -26,7 +26,7 @@ import {
   showCloudLoadingView,
   updateOwnerInfoUI,
 } from './views/authView.js';
-import { initFoodEvents, renderFood } from './views/foodView.js';
+import { initFoodEvents, renderFood, setQuickFoodsSyncBadge } from './views/foodView.js';
 import { initGoalsEvents, syncCalcInputs } from './views/goalsView.js';
 import { renderHome } from './views/homeView.js';
 import { initOnboardingEvents, renderOnboardingPreview } from './views/onboardingView.js';
@@ -123,6 +123,7 @@ function bootstrap() {
   registerFirebaseUIHooks({
     onCloudError: setCloudErrorBanner,
     onSyncStatus: setSyncDotStatus,
+    onQuickFoodsSyncStatus: setQuickFoodsSyncBadge,
   });
 
   registerThemeChangeHandler(() => {
@@ -188,6 +189,7 @@ function bootstrap() {
       showCloudLoadingView();
       await hydrateCloudUser(user, {
         onRealtimeUpdate: refreshAuthenticatedView,
+        onQuickFoodsUpdate: renderFood,
       });
       enterAppShellUI(user, {
         onAuthenticatedReady: refreshAuthenticatedView,

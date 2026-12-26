@@ -1,6 +1,6 @@
 /**
- * Static database of quick-add budget Thai meals.
- * สามารถเพิ่ม แก้ไข หรือจัดหมวดหมู่เมนูแนะนำได้ที่ไฟล์นี้โดยตรง
+ * Static database of default quick-add budget Thai meals.
+ * สามารถเพิ่ม แก้ไข หรือจัดหมวดหมู่เมนูแนะนำเริ่มต้นได้ที่ไฟล์นี้โดยตรง
  */
 export const BUDGET_FOODS = [
   {
@@ -46,3 +46,14 @@ export const BUDGET_FOODS = [
     fat: 10,
   },
 ];
+
+/**
+ * Returns a fresh, mutable copy of the default quick foods with stable IDs.
+ */
+export function createDefaultQuickFoods() {
+  return BUDGET_FOODS.map((food, idx) => ({
+    id: `qf_default_${idx + 1}`,
+    ...food,
+    source: 'default',
+  }));
+}

@@ -80,7 +80,7 @@ lean65/
 
 ### 1. ตั้งค่า Firebase (สำหรับซิงก์ข้ามอุปกรณ์)
 - เปิดไฟล์ `src/config/firebase.config.js` แล้วแทนที่ `MY_FIREBASE_CONFIG = null` ด้วย Config จาก Firebase Console (หรือกรอกผ่านปุ่ม **ตั้งค่า Firebase Config ส่วนตัว** ในหน้าแอป)
-- นำ Rules ในไฟล์ `firestore.rules` ไปวางใน **Firebase Console → Firestore Database → Rules**
+- นำ Rules ในไฟล์ `firestore.rules` ไปวางใน **Firebase Console → Firestore Database → Rules** (รองรับทั้งข้อมูลหลัก `users/{uid}/lean65/state` และปุ่มลัดเมนู `users/{uid}/lean65/quickFoods` ที่ซิงก์เรียลไทม์แยกอิสระข้ามอุปกรณ์)
 - เปิดใช้งาน **Google Sign-In** ใน **Firebase Console → Authentication → Sign-in method** และเพิ่มโดเมนของคุณใน **Authorized domains**
 
 ### 2. ตั้งค่า Google Gemini API (สำหรับคำนวณแคลอรี AI)

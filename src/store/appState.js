@@ -14,6 +14,7 @@ export function createEmptyState() {
     profile: null,
     targets: null,
     mealsByDate: {},
+    quickFoods: null,
     cheatCount: 0,
     activeWorkoutStage: 1,
     viewingWorkoutStage: 1,
@@ -37,6 +38,7 @@ export const appStore = {
   isLocalMode: false,
   isCloudHydrated: false,
   unsubFirestore: null,
+  unsubQuickFoods: null,
 
   // Persisted domain state (null when signed out)
   state: null,
@@ -51,6 +53,10 @@ export function resetSessionStore() {
   if (appStore.unsubFirestore) {
     appStore.unsubFirestore();
     appStore.unsubFirestore = null;
+  }
+  if (appStore.unsubQuickFoods) {
+    appStore.unsubQuickFoods();
+    appStore.unsubQuickFoods = null;
   }
   appStore.currentUser = null;
   appStore.isLocalMode = false;
