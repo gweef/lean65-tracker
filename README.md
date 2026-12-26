@@ -13,6 +13,8 @@ lean65/
 ├── index.html                      # Entry point (Semantic HTML5, โหลด CDN & src/main.js)
 ├── manifest.json                   # Web App Manifest สำหรับติดตั้งเป็นแอป (PWA)
 ├── firestore.rules                 # ตัวอย่าง Multi-User Firestore Security Rules
+├── assets/
+│   └── favicon.svg                 # ไอคอนแท็บเบราว์เซอร์และ PWA (Vector SVG)
 ├── README.md                       # คู่มือโครงสร้างและการพัฒนาต่อ
 ├── .gitignore
 └── src/
